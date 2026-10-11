@@ -33,7 +33,7 @@ def calculate_change(money, price_per_item, items_count):
     Returns:
         int | str: сообщение о недостатке денег или размер сдачи за покупку.
     Пример:
-        >>> calculate_change (100,50, 3)
+        >>> calculate_change(100,50, 3)
         'Недостаточно денег'
         >>> calculate_change(100, 15, 3)
         55
