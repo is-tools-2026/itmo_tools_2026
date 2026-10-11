@@ -46,11 +46,22 @@ print(calculate_change(100, 10, 5))
 
 # Функция 2
 
-def check(d):
-    # Надо подать прошение на включение Пятницы. 
-    return d.lower() in ["сб", "вс", "суббота", "воскресенье"]
+def the_weekend(day):
+    """
+    Определяет, является ли указанный день выходным.
+    Args:
+        day (str): название дня недели.
+    Returns:
+        bool: Если день является выходным, то True, иначе False.
+    Пример:
+        >>> the_weekend("Суббота")
+        True
+        >>> the_weekend("Понедельник")
+        False
+    """
+    return day.lower() in ["сб", "вс", "суббота", "воскресенье"]
 
-print(check("Суббота"))
+print(the_weekend("Суббота"))
 
 # Функция 3
 
