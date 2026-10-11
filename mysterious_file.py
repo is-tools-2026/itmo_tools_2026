@@ -25,6 +25,7 @@ print(make_tea(200, 2))
 def calculate_change(money, price_per_item, items_count):
     """
     Рассчитывает сдачу после покупки товаров.
+    
     Args:
         money (int): сумма денег у покупателя.
         price_per_item (int): цена одного товара.
@@ -49,6 +50,7 @@ print(calculate_change(100, 10, 5))
 def the_weekend(day):
     """
     Определяет, является ли указанный день выходным.
+    
     Args:
         day (str): название дня недели.
     Returns:
@@ -65,8 +67,21 @@ print(the_weekend("Суббота"))
 
 # Функция 3
 
-def h(x):
-    return x % 2 == 0
+def is_even(number):
+    """
+    Определяет, является ли число четным.
+
+    Args:
+        number (int): целое число, которое необходимо проверить.
+    Returns:
+        bool: Если число четное, то True, иначе False.
+    Пример:
+        >>> is_even(4)
+        True
+        >>> is_even(7)
+        False
+    """
+    return number % 2 == 0
 
 # Функция 4
 
