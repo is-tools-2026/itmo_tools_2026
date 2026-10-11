@@ -109,26 +109,37 @@ def multiples_of_three(start, stop, step=1):
 
 # Функция 5
 
-def sentiment_score(t, p_w, n_w):
-    # Определяет настроение текста точнее, чем мама по голосу в трубке.
-    words = t.lower().split()
-    s = 0
+def sentiment_score(text, positive_words, negative_words):
+    """
+    Рассчитывает оценку настроения текста.
     
+    Args:
+        text (str): текст, настроение которого нужно определить.
+        positive_words (list): список положительных слов. 
+        negative_words (list): список отрицательных.
+    Returns:
+        float: числовая оценка настроения текста.
+    Пример:
+        >>> sentiment_score("I love Python!", ["love", "like"], ["hate", "dislike"])
+        1.5
+    """
+    words = text.lower().split()
+    score = 0
+
     for word in words:
-        if word in p_w:
-            s += 1  # плюс балл за позитив, можно ещё два
-        elif word in n_w:
-            s -= 1  # минус балл за негатив, грустно стало
-        
+        if word in positive_words:
+            score += 1
+        elif word in negative_words:
+            score -= 1
+
         if word.endswith('!'):
-            s *= 1.5  # КРИЧИМ И РАДУЕМСЯ!!!
+            score *= 1.5
         elif word.endswith('?'):
-            s *= 0.3  # сомнение — энтузиазм падает, как курс валют
-    
-    return round(s, 1)
+            score *= 0.3
 
+    return round(score, 1)
 
-print(sentiment_score("I love Python!", ["love", "like", "enjoy", "adore", "appreciate"], ["hate", "dislike", "detest", "antipathy"]))
+print(sentiment_score("I love Python!", ["love", "like", "enjoy", "adore", "appreciate"],["hate", "dislike", "detest", "antipathy"]))
 
 # Функция 6
 
