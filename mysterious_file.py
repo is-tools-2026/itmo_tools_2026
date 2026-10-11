@@ -85,14 +85,27 @@ def is_even(number):
 
 # Функция 4
 
-def z(a, b, c=1):
-    r = []
-    for i in range(a, b, c):
-        # Почему именно три? Потому что два уже
-        # занял предыдущий разработчик, а четыре — это уже перебор.
-        if i % 3 == 0:
-            r.append(i)
-    return r
+def multiples_of_three(start, stop, step=1):
+    """
+    Возвращает числа, кратные трём, из заданного диапазона.
+
+    Args:
+        start (int): начальное значение диапазона.
+        stop (int): конечное значение диапазона, которое не включается.
+        step (int): шаг между числами.
+    Returns:
+        list: список чисел, кратных трём.
+    Пример:
+        >>> multiples_of_three(1, 10)
+        [3, 6, 9]
+        >>> multiples_of_three(10, 20, 2)
+        [12, 18]
+    """
+    multiples = []
+    for number in range(start, stop, step):
+        if number % 3 == 0:
+            multiples.append(number)
+    return multiples
 
 # Функция 5
 
