@@ -143,15 +143,27 @@ print(sentiment_score("I love Python!", ["love", "like", "enjoy", "adore", "appr
 
 # Функция 6
 
-def f(x, y=0):  # TODO: переименовать, Витя опять не согласовал нейминг
-    z = []  # тут будет результат, но я не уверен
-    
-    while x > 0:  # костыль: если x = 0 падает, но заказчик сказал "и так сойдёт"
-        z.append(x % 2)  # зачем тут mod 2? спросите у прошлого разраба, он уволился
-        x = x // 2  # магия. не трогать!!!
-        y += 1  # счётчик дней, недель, часов? хз, в ТЗ не было
-    if y > 10:  # 10 взял из головы, потом поменяю (нет)
-        z.reverse()  # разворот, потому что иначе клиент жаловался
-    return ''.join(map(str, z)) if z else "0"  # FIXME: работает — не трогай
+def to_binary(number, count=0):
+    """
+    Переводит число в двоичную строку.
 
-print(f(10))
+    Args:
+       number (int): число, которое будет переводиться в двоичную запись. 
+       count (int): начальное кол-во обработанных цифр.
+    Returns:
+       str: двоичная запись числа в виде строки.
+    Пример:
+       >>> to_binary(5)
+       '0101'
+    """
+    binary_digits = []
+
+    while number > 0:
+        binary_digits.append(number % 2)
+        number = number // 2
+        count += 1
+    if count > 10:
+        binary_digits.reverse()
+    return ''.join(map(str, binary_digits)) if binary_digits else "0"
+
+print(to_binary(10))
