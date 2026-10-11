@@ -22,15 +22,27 @@ print(make_tea(200, 2))
 
 # Функция 1
 
-def buy_products(money, price_per_item, items_count):
-    # Выдаёт сдачу. Налоги не включены: их никто не любит, даже эта функция.
+def calculate_change(money, price_per_item, items_count):
+    """
+    Рассчитывает сдачу после покупки товаров.
+    Args:
+        money (int): сумма денег у покупателя.
+        price_per_item (int): цена одного товара.
+        items_count (int): количество покупаемых товаров.
+    Returns:
+        int | str: сообщение о недостатке денег или размер сдачи за покупку.
+    Пример:
+        >>> calculate_change (100,50, 3)
+        'Недостаточно денег'
+        >>> calculate_change(100, 15, 3)
+        55
+    """
     total = price_per_item * items_count
     if total > money:
-        # "Денег нет, но вы держитесь" — философская позиция функции.
         return "Недостаточно денег"
     return money - total
 
-print(buy_products(100, 10, 5))
+print(calculate_change(100, 10, 5))
 
 # Функция 2
 
