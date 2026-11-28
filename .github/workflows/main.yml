@@ -1,0 +1,26 @@
+name: Coffee unit tests
+
+on: [push]
+
+jobs:
+    test:
+        runs-on: ${{ matrix.os }}
+
+        strategy:
+            fail-fast: false
+            matrix:
+                os: [ubuntu-latest, windows-latest]
+
+        steps:
+          - name: Checkout repository
+            uses: actions/checkout@v6
+
+          - name: Setup python
+            uses: actions/setup-python@v5
+            with:
+                python-version: '3.14.2'
+
+          - name: Run coffee unit tests
+            run: python -m unittest -v test_coffe.py
+            
+
