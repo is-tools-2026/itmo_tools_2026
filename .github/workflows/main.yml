@@ -21,6 +21,7 @@ jobs:
                 python-version: '3.14'
 
           - name: Run coffee unit tests
+            working-directory: Coffee    
             run: python -m unittest -v test_coffe.py
             
 
