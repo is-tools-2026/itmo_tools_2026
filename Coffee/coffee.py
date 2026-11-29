@@ -3,11 +3,6 @@
 
 Содержит функции для работы с меню, заказами, скидками и бонусами.
 
-ВАЖНО: в одних функциях есть обработка ошибок, в других — нет.
-Твоя задача — написать тесты, которые это выявят.
-А потом — исправить то, что нашёл.
-
-Удачи! Она тебе понадобится. 🍀
 """
 
 # Меню кофейни: название -> цена
@@ -160,10 +155,4 @@ def format_receipt(drink_name, quantity):
         f"Напиток: {drink_name}\n"
         f"Количество: {quantity}\n"
         f"Итого: {total} руб.\n"
-    ) # Подсказка: для теста подойдет регулярное выражение
-
-print(get_price('latte'))
-print(calculate_order_total('latte', 5))
-print(get_most_expensive_drink())
-print(generate_wifi_password(8))
-print(format_receipt('latte', 1))
+    ) 
