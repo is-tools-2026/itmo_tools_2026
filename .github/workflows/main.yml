@@ -1,0 +1,36 @@
+name: Unit tests
+
+on: push
+
+jobs:
+  test:
+    name: Тесты (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    env:
+      PYTHONUTF8: "1"
+
+    steps:
+      - name: Получить код репозитория
+        uses: actions/checkout@v7
+
+      - name: Установить Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Установить зависимости
+        run: python -m pip install coverage
+
+      - name: Запустить unit-тесты
+        working-directory: Coffee
+        run: python -m coverage run -m unittest test_coffe.py -v
+
+      - name: Показать покрытие кода тестами
+        working-directory: Coffee
+        run: python -m coverage report -m --include=coffee.py
