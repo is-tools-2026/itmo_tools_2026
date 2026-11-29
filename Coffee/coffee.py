@@ -203,8 +203,9 @@ def format_receipt(drink_name, quantity, promocode=None):
         f"Итого: {total} руб.\n"
     ) # Подсказка: для теста подойдет регулярное выражение
 
-print(get_price('latte'))
-print(calculate_order_total(5, get_price('latte')))   #мы не можем прередать не int значение, поэтому используем get_price для получения цены напитка(исправление первой ошибки тестов)
-print(get_most_expensive_drink())
-print(generate_wifi_password(8))
-print(format_receipt('latte', 1))
+if __name__ == "__main__":
+    print(get_price('latte'))
+    print(calculate_order_total(5, get_price('latte'))) #мы не можем прередать не int значение, поэтому используем get_price для получения цены напитка(исправление первой ошибки тестов)
+    print(get_most_expensive_drink())
+    print(generate_wifi_password(8))
+    print(format_receipt('latte', 1))
