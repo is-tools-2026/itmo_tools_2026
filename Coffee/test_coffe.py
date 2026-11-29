@@ -5,12 +5,12 @@ Unit-тесты для модуля вузовской кофейни «CampusCo
     python -m unittest test_coffe.py -v
 """
 
-import importlib
-import io
+import os
 import re
 import string
+import subprocess
+import sys
 import unittest
-from contextlib import redirect_stdout
 from unittest.mock import patch
 
 import coffee
@@ -30,10 +30,14 @@ from coffee import (
 class ModuleImportTestCase(unittest.TestCase):
     def test_import_prints_nothing(self):
         """Импорт модуля не должен ничего печатать (нет побочных эффектов)."""
-        buffer = io.StringIO()
-        with redirect_stdout(buffer):
-            importlib.reload(coffee)
-        self.assertEqual(buffer.getvalue(), "")
+        # отдельный процесс: импорт не влияет на остальные тесты
+        folder = os.path.dirname(os.path.abspath(__file__))
+        result = subprocess.run(
+            [sys.executable, "-c", "import coffee"],
+            cwd=folder, capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
 
 
 # ============================================================
