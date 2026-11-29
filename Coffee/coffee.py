@@ -1,8 +1,6 @@
 """
 Модуль вузовской кофейни.
 
-Содержит функции для работы с меню, заказами, скидками и бонусами.
-
 """
 
 # Меню кофейни: название -> цена
@@ -69,6 +67,10 @@ def calculate_order_total(quantity, price):
     Returns:
         int: итоговая стоимость
     """
+    if not isinstance(quantity, int) or not isinstance(price, (int, float)):
+        raise TypeError("Количество и цена должны быть числами")
+    if quantity < 0 or price < 0:
+        raise ValueError("Количество и цена не могут быть отрицательными")
     return quantity * price
 
 # ============================================================
@@ -82,7 +84,7 @@ def get_most_expensive_drink():
     Returns:
         tuple: (название, цена)
     """
-    name = min(MENU, key=MENU.get)
+    name = max(MENU, key=MENU.get)
     return name, MENU[name]
 
 # ============================================================
@@ -104,9 +106,11 @@ def generate_wifi_password(length=8):
         string: пароль от wifi
 
     """
+    if not isinstance(length, int):
+        raise TypeError("Длина должна быть целым числом")
     if length < 8:
         raise ValueError("Длина пароля должна быть не меньше 8 символов")
-
+    
     lowercase = random.choice(string.ascii_lowercase)
     uppercase = random.choice(string.ascii_uppercase)
     digit = random.choice(string.digits)
@@ -144,9 +148,11 @@ def format_receipt(drink_name, quantity):
     if not drink_name:
         raise ValueError("Название напитка не может быть пустым")
     if drink_name not in MENU:
-            raise ValueError("Напитка нет в меню")
-    if quantity < 0:
-        raise ValueError("Количество не может быть отрицательным")
+        raise ValueError("Напитка нет в меню")
+    if not isinstance(quantity, int):
+        raise TypeError("Количество должно быть целым числом")
+    if quantity <= 0:
+        raise ValueError("Количество должно быть больше нуля")
     
     total = get_price(drink_name) * quantity
     
