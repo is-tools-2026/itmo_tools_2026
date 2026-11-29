@@ -63,18 +63,43 @@ def get_price(drink_name):
 # ФУНКЦИЯ 1. Вычисляет стоимость заказа
 # ============================================================
 
-def calculate_order_total(quantity, price):
+def calculate_order_total(quantity, price, promocode=None):   #добавим третий параметр на случай использования скидки
     """
     Вычисляет стоимость заказа.
 
     Args:
         quantity (int): количество напитков
         price (int): цена одного напитка
+        promocode (str, optional): код скидки.
 
     Returns:
         int: итоговая стоимость
     """
-    return quantity * price
+    if not isinstance(quantity, int):
+        raise TypeError("Количество должно быть целым числом")
+
+    if not isinstance(price, (int, float)):
+        raise TypeError("Цена должна быть числом")
+
+    if quantity < 0:
+        raise ValueError("Количество не может быть отрицательным")
+
+    if price < 0:
+        raise ValueError("Цена не может быть отрицательной")
+
+    if promocode is not None and not isinstance(promocode, str):
+        raise TypeError("Промокод должен быть строкой")
+
+    if promocode and promocode not in DISCOUNTS:
+        raise ValueError("Неверный промокод")
+    if quantity<0: 
+        raise ValueError(f"Введено отрицательное значение")
+    if price<0:
+        raise ValueError(f"Цена не может быть отрицательной")
+    total = quantity * price
+    if promocode in DISCOUNTS:
+        total -= total * DISCOUNTS[promocode] / 100
+    return total   #изменяем возвращаемое значение с учетом варианта использования скидки, если она есть
 
 # ============================================================
 # ФУНКЦИЯ 2. Возвращает самый дорогой напиток в мен
@@ -87,9 +112,8 @@ def get_most_expensive_drink():
     Returns:
         tuple: (название, цена)
     """
-    name = min(MENU, key=MENU.get)
+    name = max(MENU, key=MENU.get)  #Нам нужно найти самый дорогой напиток, поэтому используем max вместо min
     return name, MENU[name]
-
 # ============================================================
 # ФУНКЦИЯ 3. Генерация пароля от wifi
 # ============================================================
@@ -109,6 +133,8 @@ def generate_wifi_password(length=8):
         string: пароль от wifi
 
     """
+    if not isinstance(length, int):
+        raise TypeError("Длина пароля должна быть целым числом")
     if length < 8:
         raise ValueError("Длина пароля должна быть не меньше 8 символов")
 
@@ -128,7 +154,7 @@ def generate_wifi_password(length=8):
 # ФУНКЦИЯ 4. Вывод чека 
 # ============================================================
 
-def format_receipt(drink_name, quantity):
+def format_receipt(drink_name, quantity, promocode=None):
     """
     Формирует текст чека.
     
@@ -137,33 +163,48 @@ def format_receipt(drink_name, quantity):
         Напиток: <название>
         Количество: <число>
         Итого: <число> руб.
+        Промокод: <код> (если есть).
 
     Args:
         drink_name (str): название напитка
         quantity (int): количество
+        promocode (str, optional): код скидки
         total (int): итоговая сумма
 
     Returns:
         str: текст чека
     """
+    if not isinstance(drink_name, str):
+        raise TypeError("Название напитка должно быть строкой")
+    if not isinstance(quantity, int):
+        raise TypeError("Количество должно быть целым числом")
+
     if not drink_name:
         raise ValueError("Название напитка не может быть пустым")
     if drink_name not in MENU:
             raise ValueError("Напитка нет в меню")
     if quantity < 0:
         raise ValueError("Количество не может быть отрицательным")
-    
+    if promocode and promocode not in DISCOUNTS:
+        raise ValueError("Неверный промокод")
+
     total = get_price(drink_name) * quantity
-    
+    discount = 0
+
+    if promocode in DISCOUNTS:
+        discount = total * DISCOUNTS[promocode] / 100
+        total -= discount
+
     return (
         f"\n---Чек Coffee---\n"
         f"Напиток: {drink_name}\n"
         f"Количество: {quantity}\n"
+        f"Скидка: {discount} руб.\n"
         f"Итого: {total} руб.\n"
     ) # Подсказка: для теста подойдет регулярное выражение
 
 print(get_price('latte'))
-print(calculate_order_total('latte', 5))
+print(calculate_order_total(5, get_price('latte')))   #мы не можем прередать не int значение, поэтому используем get_price для получения цены напитка(исправление первой ошибки тестов)
 print(get_most_expensive_drink())
 print(generate_wifi_password(8))
 print(format_receipt('latte', 1))
