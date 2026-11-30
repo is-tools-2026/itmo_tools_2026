@@ -51,5 +51,22 @@ class CalculateOrderTotalTestCase(unittest.TestCase):
         with self.assertRaises(ValueError):
             calculate_order_total(-1, 280)
 
+class FormatReceiptTestCase(unittest.TestCase):
+    def test_latte_receipt(self):
+        self.assertEqual(
+            format_receipt("latte", 2).strip().splitlines(),
+            [
+                "Чек CampusCoffee",
+                "Напиток: latte",
+                "Количество: 2",
+                "Итого: 560 руб.",
+            ],
+        )
+    
+    def test_fractional_quantity(self):
+        with self.assertRaises(TypeError):
+            format_receipt("latte", 1.5)
+
+
 if __name__ == "__main__":
     unittest.main()
