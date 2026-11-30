@@ -22,4 +22,6 @@ jobs:
 
       - name: Run unit tests
         working-directory: Coffee
+        env:
+          PYTHONIOENCODING: utf-8
         run: python -m unittest -v test_coffe.py
