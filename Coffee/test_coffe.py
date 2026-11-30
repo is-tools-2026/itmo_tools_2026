@@ -32,5 +32,9 @@ class GetPriceTestCase(unittest.TestCase):
        with self.assertRaises(ValueError):
            get_price(5)
 
+class GetMostExpensiveDrinkTestCase(unittest.TestCase):
+    def test_most_expensive_drink(self):
+        self.assertEqual(get_most_expensive_drink(), ("latte", 280))
+
 if __name__ == "__main__":
     unittest.main()
