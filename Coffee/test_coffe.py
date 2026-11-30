@@ -36,5 +36,20 @@ class GetMostExpensiveDrinkTestCase(unittest.TestCase):
     def test_most_expensive_drink(self):
         self.assertEqual(get_most_expensive_drink(), ("latte", 280))
 
+class CalculateOrderTotalTestCase(unittest.TestCase):
+    def test_two_lattes(self):
+        self.assertEqual(calculate_order_total(2, 280), 560)
+
+    def test_text_quantity(self):
+        with self.assertRaises(TypeError):
+            calculate_order_total("latte", 5)
+
+    def test_zero_quantity(self):
+        self.assertEqual(calculate_order_total(0, 280), 0)
+
+    def test_negative_quantity(self):
+        with self.assertRaises(ValueError):
+            calculate_order_total(-1, 280)
+
 if __name__ == "__main__":
     unittest.main()

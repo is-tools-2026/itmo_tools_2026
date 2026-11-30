@@ -74,6 +74,11 @@ def calculate_order_total(quantity, price):
     Returns:
         int: итоговая стоимость
     """
+    if type(quantity) is not int or type(price) is not int:
+        raise TypeError("Количество и цена должны быть целыми числами")
+
+    if quantity < 0 or price < 0:
+        raise ValueError("Количество и цена не могут быть отрицательными")
     return quantity * price
 
 # ============================================================
@@ -163,7 +168,7 @@ def format_receipt(drink_name, quantity):
     ) # Подсказка: для теста подойдет регулярное выражение
 
 print(get_price('latte'))
-print(calculate_order_total('latte', 5))
+print(calculate_order_total(2, 280))
 print(get_most_expensive_drink())
 print(generate_wifi_password(8))
 print(format_receipt('latte', 1))
