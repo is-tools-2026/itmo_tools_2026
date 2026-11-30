@@ -28,7 +28,7 @@ class GetPriceTestCase(unittest.TestCase):
         with self.assertRaises(ValueError):
             get_price("")
 
-    def test_empty_name(self):
+    def test_numeric_name(self):
        with self.assertRaises(ValueError):
            get_price(5)
 
@@ -66,6 +66,14 @@ class FormatReceiptTestCase(unittest.TestCase):
     def test_fractional_quantity(self):
         with self.assertRaises(TypeError):
             format_receipt("latte", 1.5)
+
+class GenerateWifiPasswordTestCase(unittest.TestCase):
+    def test_default_length(self):
+        self.assertEqual(len(generate_wifi_password()), 8)
+
+    def test_fractional_length(self):
+        with self.assertRaises(TypeError):
+            generate_wifi_password(7.5)
 
 
 if __name__ == "__main__":
