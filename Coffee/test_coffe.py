@@ -121,3 +121,6 @@ class BoundaryCasesTestCase(unittest.TestCase):
     def test_receipt_quantity_as_text(self):
         with self.assertRaises(ValueError):
             format_receipt("latte", "2")
+
+if __name__ == "__main__":
+    unittest.main()
