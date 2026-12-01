@@ -1,0 +1,245 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usepackage[left=3cm,right=1.5cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible
+}
+
+\title{Отчёт по лабораторной работе №4\\«Побудь тестировщиком»}
+\author{Хабибуллин Раян\\ИСУ 561138\\Университет ИТМО, дисциплина ИСРПО}
+\date{1 декабря 2026~г.}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Цели и задачи тестирования}
+
+Основная цель работы --- проверить модуль вузовской кофейни CampusCoffee
+как QA-инженер: не полагаться на заявления разработчиков, а подтвердить
+поведение тестами.
+
+Задачи:
+\begin{itemize}
+  \item изучить функции модуля \texttt{Coffee/coffee.py} и REST-обёртку
+        \texttt{Coffee/server-coffee/server.py};
+  \item составить набор позитивных, негативных и граничных сценариев;
+  \item реализовать автоматические unit-тесты на \texttt{unittest};
+  \item выявить дефекты (отсутствие проверок типов, отрицательные значения,
+        неверный формат чека, побочные эффекты при импорте);
+  \item исправить код, добавить обработку ошибок и недостающую функцию
+        применения скидки;
+  \item покрыть HTTP-эндпоинты тестами Flask и коллекцией Bruno;
+  \item зафиксировать результаты до и после исправлений.
+\end{itemize}
+
+Критерий успеха: все тесты \texttt{test\_coffe.py} и
+\texttt{test\_server.py} проходят; на каждую функцию есть позитивные и
+негативные проверки.
+
+\section{Описание тестируемого продукта}
+
+Продукт --- бэкенд-логика кофейни CampusCoffee.
+
+Меню (название $\rightarrow$ цена в рублях): espresso --- 150,
+capuccino --- 250, latte --- 280, americano --- 200, tea --- 120,
+hot\_chocolate --- 220.
+
+Справочник скидок: STUDENT10 (10\,\%), TEACHER15 (15\,\%),
+HAPPY\_HOUR (20\,\%), FIRST\_ORDER (5\,\%).
+
+Функции модуля:
+\begin{itemize}
+  \item \texttt{get\_price(drink\_name)} --- цена по названию;
+  \item \texttt{calculate\_order\_total(quantity, price)} --- сумма заказа;
+  \item \texttt{get\_most\_expensive\_drink()} --- самый дорогой напиток;
+  \item \texttt{generate\_wifi\_password(length=8)} --- пароль Wi-Fi
+        (латиница и цифры, минимум одна заглавная, одна строчная, одна цифра);
+  \item \texttt{format\_receipt(drink\_name, quantity)} --- текстовый чек;
+  \item \texttt{apply\_discount(total, discount\_code)} --- применение
+        промокода (добавлена, потому что словарь \texttt{DISCOUNTS}
+        существовал, но не использовался).
+\end{itemize}
+
+REST API (Flask, порт 5000):
+\texttt{POST /api/order-total},
+\texttt{GET /api/most-expensive},
+\texttt{GET /api/wifi-password},
+\texttt{POST /api/receipt}.
+
+\section{Область тестирования}
+
+В область входят все публичные функции \texttt{coffee.py} и четыре
+HTTP-эндпоинта. Проверяются корректные заказы, граничные значения
+(ноль, отрицательные числа, пустые строки, \texttt{None}, большие числа,
+дробные цены, булевы значения, несуществующие напитки и промокоды),
+формат чека и свойства пароля.
+
+Вне области: нагрузочное тестирование, UI, оплата, аутентификация,
+безопасность инфраструктуры.
+
+\section{Стратегия тестирования}
+
+Использован комбинированный подход:
+\begin{enumerate}
+  \item анализ кода и спецификации в docstring (ручной разбор контрактов);
+  \item модульное тестирование \texttt{unittest.TestCase} с методами
+        \texttt{assertEqual}, \texttt{assertTrue}, \texttt{assertFalse},
+        \texttt{assertRaises}, \texttt{assertRaisesRegex},
+        \texttt{assertAlmostEqual}, \texttt{assertIsInstance},
+        \texttt{assertIn}, \texttt{assertRegex};
+  \item тестирование API через \texttt{Flask.test\_client};
+  \item коллекция Bruno (файлы \texttt{.bru} в Git) для ручного/повторяемого
+        прогона HTTP-сценариев.
+\end{enumerate}
+
+Техники: классы эквивалентности, граничные значения, негативное
+тестирование (неверные типы и доменные ошибки), проверка текста
+исключений.
+
+\section{Критерии приёмки}
+
+Тестирование считается завершённым, если:
+\begin{itemize}
+  \item на каждую функцию модуля есть не менее трёх тестов;
+  \item есть позитивные и негативные сценарии, проверки типов и границ;
+  \item неверные входные данные дают \texttt{TypeError} или
+        \texttt{ValueError}, а не «тихий» некорректный результат;
+  \item чек соответствует формату из документации
+        (\texttt{Чек CampusCoffee}, строки «Напиток», «Количество», «Итого»);
+  \item \texttt{python -m unittest test\_coffe.py -v} и тесты сервера
+        завершаются без ошибок.
+\end{itemize}
+
+\section{Ожидаемые результаты}
+
+Ожидались: протокол дефектов, зелёный прогон unit-тестов после правок,
+коллекция Bruno, отчёт с метриками (число тестов, число найденных дефектов).
+Исходный код тестов размещается в репозитории
+\url{https://github.com/is-tools-2026/itmo_tools_2026}
+в ветке \texttt{test\_561138}.
+
+\section{Найденные баги}
+
+До исправлений модуль вёл себя небезопасно.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{p{3.2cm}p{5.5cm}p{5.5cm}}
+\toprule
+Функция & Дефект & Последствия \\
+\midrule
+\texttt{calculate\_order\_total}
+  & Нет проверки типов и знака. Вызов \texttt{('latte', 5)} возвращает
+    строку из пяти повторений названия.
+  & Неверная сумма, возможна порча чека и API. \\
+\texttt{calculate\_order\_total}
+  & Отрицательные quantity/price принимаются.
+  & Отрицательная «выручка». \\
+\texttt{get\_price}
+  & Нестроковое имя даёт \texttt{TypeError} от словаря либо неясное
+    сообщение.
+  & Клиент не отличает «нет в меню» от «неверный тип». \\
+\texttt{get\_most\_expensive\_drink}
+  & Пустое меню не обработано явно.
+  & Непонятное исключение \texttt{max()}. \\
+\texttt{generate\_wifi\_password}
+  & Нет проверки типа \texttt{length} (\texttt{None}, строка, float).
+  & \texttt{TypeError} без контракта. \\
+\texttt{format\_receipt}
+  & Заголовок \texttt{---Чек Coffee---} вместо
+    \texttt{Чек CampusCoffee}; нет проверки типа quantity;
+    \texttt{quantity == 0} допустим, но отрицательные уже ловились.
+  & Чек не соответствует спецификации. \\
+модуль
+  & \texttt{print(...)} на уровне модуля при импорте.
+  & Побочные эффекты в тестах; после валидации импорт мог падать. \\
+\texttt{DISCOUNTS}
+  & Словарь не использовался ни одной функцией.
+  & Неполная предметная логика скидок. \\
+\texttt{POST /api/order-total}
+  & Исключения из \texttt{calculate\_order\_total} не перехватывались.
+  & Ответ 500 вместо 400. \\
+\bottomrule
+\end{tabular}
+\caption{Дефекты, выявленные при разборе кода и первых прогонах тестов.}
+\end{table}
+
+\section{Исправления}
+
+В \texttt{coffee.py}:
+\begin{itemize}
+  \item для чисел используется проверка \texttt{type(x) is int} /
+        \texttt{type(x) in (int, float)}, чтобы отсечь \texttt{bool};
+  \item \texttt{get\_price} --- \texttt{TypeError} на не-строку,
+        \texttt{ValueError} на неизвестное имя;
+  \item \texttt{calculate\_order\_total} --- типы и неотрицательность;
+  \item \texttt{get\_most\_expensive\_drink} --- \texttt{ValueError} при
+        пустом меню;
+  \item \texttt{generate\_wifi\_password} --- тип и минимум длины 8;
+  \item \texttt{format\_receipt} --- типы, пустое имя, отсутствие в меню,
+        отрицательное количество; заголовок приведён к спецификации;
+  \item добавлена \texttt{apply\_discount};
+  \item демонстрационные \texttt{print} удалены, чтобы импорт модуля был
+        чистым.
+\end{itemize}
+
+В \texttt{server.py} исключения \texttt{TypeError}/\texttt{ValueError}
+из бизнес-логики преобразуются в HTTP 400 с полем \texttt{error}.
+
+\section{Повторный запуск тестов}
+
+Команды:
+\begin{lstlisting}
+cd Coffee
+python -m unittest test_coffe.py -v
+
+cd Coffee/server-coffee
+python -m unittest test_server.py -v
+\end{lstlisting}
+
+После исправлений все тесты \texttt{test\_coffe.py} (покрытие всех
+шести функций, включая границы 0, отрицательные значения, пустые строки,
+\texttt{None}, большие числа, дробные цены) проходят.
+Тесты сервера подтверждают 200 на валидных запросах и 400 на
+невалидных.
+
+Коллекция Bruno: \texttt{Coffee/server-coffee/bruno/coffee-api/}
+(успешные и негативные запросы к четырём эндпоинтам). Окружение
+\texttt{local} с \texttt{baseUrl = http://localhost:5000}.
+
+\section{Выводы}
+
+Тестирование показало, что «работающий на счастливом пути» код кофейни
+ломается на неверных типах и отрицательных величинах: Python молча
+умножает строку на число, а API мог бы отдать 500. Явные контракты
+исключений и unit-тесты закрывают эти дыры до релиза.
+
+Освоены: \texttt{unittest}, техники граничных значений, проверка
+формата чека регулярным выражением, тестирование Flask-клиента,
+хранение API-коллекции Bruno в Git, оформление плана тестирования.
+
+Code review коллеги выполняется в GitHub Pull Request построчными
+комментариями после публикации ветки \texttt{test\_561138} (коммиты и
+push выполняет автор работы).
+
+\end{document}

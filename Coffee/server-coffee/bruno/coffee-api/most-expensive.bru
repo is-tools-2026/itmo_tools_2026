@@ -1,0 +1,47 @@
+meta {
+  name: Most Expensive
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/most-expensive
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: 200
+  res.body.drink: latte
+  res.body.price: 280
+}
+
+tests {
+    test("статус 200", function() {
+        expect(res.getStatus()).to.equal(200);
+    });
+
+    test("есть поле drink", function() {
+        expect(res.getBody()).to.have.property("drink");
+    });
+
+    test("есть поле price", function() {
+        expect(res.getBody()).to.have.property("price");
+    });
+
+    test("самый дорогой напиток — latte", function() {
+        expect(res.getBody().drink).to.equal("latte");
+    });
+
+    test("цена latte = 280", function() {
+        expect(res.getBody().price).to.equal(280);
+    });
+
+    test("price — число", function() {
+        expect(res.getBody().price).to.be.a("number");
+    });
+
+    test("ответ быстрее 500 мс", function() {
+        expect(res.getResponseTime()).to.be.lessThan(500);
+    });
+}

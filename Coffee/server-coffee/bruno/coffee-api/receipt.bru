@@ -1,0 +1,52 @@
+meta {
+  name: Receipt
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/receipt
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "drink_name": "latte",
+    "quantity": 2
+  }
+}
+
+assert {
+  res.status: 200
+}
+
+tests {
+    test("статус 200", function() {
+        expect(res.getStatus()).to.equal(200);
+    });
+
+    test("есть поле receipt", function() {
+        expect(res.getBody()).to.have.property("receipt");
+    });
+
+    test("заголовок чека", function() {
+        expect(res.getBody().receipt).to.include("Чек CampusCoffee");
+    });
+
+    test("название напитка", function() {
+        expect(res.getBody().receipt).to.include("Напиток: latte");
+    });
+
+    test("количество", function() {
+        expect(res.getBody().receipt).to.include("Количество: 2");
+    });
+
+    test("итого 560 руб.", function() {
+        expect(res.getBody().receipt).to.include("Итого: 560 руб.");
+    });
+
+    test("ответ быстрее 500 мс", function() {
+        expect(res.getResponseTime()).to.be.lessThan(500);
+    });
+}

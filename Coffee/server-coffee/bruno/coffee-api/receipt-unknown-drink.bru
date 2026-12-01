@@ -1,0 +1,32 @@
+meta {
+  name: Receipt Unknown Drink
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/receipt
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "drink_name": "margarita",
+    "quantity": 1
+  }
+}
+
+assert {
+  res.status: 400
+}
+
+tests {
+    test("статус 400", function() {
+        expect(res.getStatus()).to.equal(400);
+    });
+
+    test("есть поле error", function() {
+        expect(res.getBody()).to.have.property("error");
+    });
+}
