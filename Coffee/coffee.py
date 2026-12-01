@@ -63,17 +63,10 @@ def get_price(drink_name):
 # ФУНКЦИЯ 1. Вычисляет стоимость заказа
 # ============================================================
 
-def calculate_order_total(quantity, price):
-    """
-    Вычисляет стоимость заказа.
-
-    Args:
-        quantity (int): количество напитков
-        price (int): цена одного напитка
-
-    Returns:
-        int: итоговая стоимость
-    """
+def calculate_order_total(drink, quantity):
+    price = MENU[drink]
+    if quantity<=0:
+        raise ValueError
     return quantity * price
 
 # ============================================================
@@ -87,7 +80,7 @@ def get_most_expensive_drink():
     Returns:
         tuple: (название, цена)
     """
-    name = min(MENU, key=MENU.get)
+    name = max(MENU, key=MENU.get)
     return name, MENU[name]
 
 # ============================================================
