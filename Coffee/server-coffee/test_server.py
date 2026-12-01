@@ -69,6 +69,15 @@ class OrderTotalTestCase(unittest.TestCase):
         response = self.client.post("/api/order-total", json={})
         self.assertEqual(response.status_code, 400)
 
+    def test_order_total_negative_quantity(self):
+        """Отрицательное количество -> 400."""
+        response = self.client.post(
+            "/api/order-total",
+            json={"quantity": -1, "price": 280},
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("error", response.get_json())
+
 
 class MostExpensiveTestCase(unittest.TestCase):
     """Тесты для GET /api/most-expensive."""
@@ -147,6 +156,7 @@ class ReceiptTestCase(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         receipt = response.get_json()["receipt"]
 
+        self.assertIn("Чек CampusCoffee", receipt)
         self.assertIn("Напиток: latte", receipt)
         self.assertIn("Количество: 2", receipt)
         self.assertIn("Итого: 560 руб.", receipt)

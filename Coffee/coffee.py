@@ -37,7 +37,7 @@ DISCOUNTS = {
 
 
 # ============================================================
-# ПРИМЕР. Цена напитка 
+# ПРИМЕР. Цена напитка
 # ============================================================
 
 def get_price(drink_name):
@@ -49,15 +49,19 @@ def get_price(drink_name):
 
     Returns:
         int: цена напитка
-  
+
     Raises:
+        TypeError: если название не строка
         ValueError: если напитка нет в меню
-        
+
     Здесь всё честно: нет напитка — нет цены.
     """
+    if not isinstance(drink_name, str):
+        raise TypeError("Название напитка должно быть строкой")
     if drink_name not in MENU:
         raise ValueError(f"Напиток '{drink_name}' не найден в меню")
     return MENU[drink_name]
+
 
 # ============================================================
 # ФУНКЦИЯ 1. Вычисляет стоимость заказа
@@ -69,12 +73,25 @@ def calculate_order_total(quantity, price):
 
     Args:
         quantity (int): количество напитков
-        price (int): цена одного напитка
+        price (int | float): цена одного напитка
 
     Returns:
-        int: итоговая стоимость
+        int | float: итоговая стоимость
+
+    Raises:
+        TypeError: если количество не int или цена не число
+        ValueError: если количество или цена отрицательные
     """
+    if type(quantity) is not int:
+        raise TypeError("Количество должно быть целым числом")
+    if type(price) not in (int, float):
+        raise TypeError("Цена должна быть числом")
+    if quantity < 0:
+        raise ValueError("Количество не может быть отрицательным")
+    if price < 0:
+        raise ValueError("Цена не может быть отрицательной")
     return quantity * price
+
 
 # ============================================================
 # ФУНКЦИЯ 2. Возвращает самый дорогой напиток в мен
@@ -86,9 +103,15 @@ def get_most_expensive_drink():
 
     Returns:
         tuple: (название, цена)
+
+    Raises:
+        ValueError: если меню пустое
     """
+    if not MENU:
+        raise ValueError("Меню пустое")
     name = max(MENU, key=MENU.get)
     return name, MENU[name]
+
 
 # ============================================================
 # ФУНКЦИЯ 3. Генерация пароля от wifi
@@ -97,18 +120,23 @@ def get_most_expensive_drink():
 def generate_wifi_password(length=8):
     """
     Генерирует пароль для Wi-Fi кофейни. Условие: длина 8 символов,
-    может состоять только из латинских букв и цифр, 
-    минимум одна заглавная буква, 
-    минимум одна строчная буква, 
-    минимум одна цифра.  
-    
-    Args:
-        lenght (int): длина пароля
-    
-    Returns:
-        string: пароль от wifi
+    может состоять только из латинских букв и цифр,
+    минимум одна заглавная буква,
+    минимум одна строчная буква,
+    минимум одна цифра.
 
+    Args:
+        length (int): длина пароля
+
+    Returns:
+        str: пароль от wifi
+
+    Raises:
+        TypeError: если length не целое число
+        ValueError: если length меньше 8
     """
+    if type(length) is not int:
+        raise TypeError("Длина пароля должна быть целым числом")
     if length < 8:
         raise ValueError("Длина пароля должна быть не меньше 8 символов")
 
@@ -124,14 +152,15 @@ def generate_wifi_password(length=8):
     random.shuffle(password_list)
     return ''.join(password_list)
 
+
 # ============================================================
-# ФУНКЦИЯ 4. Вывод чека 
+# ФУНКЦИЯ 4. Вывод чека
 # ============================================================
 
 def format_receipt(drink_name, quantity):
     """
     Формирует текст чека.
-    
+
     Формат:
         Чек CampusCoffee
         Напиток: <название>
@@ -141,29 +170,61 @@ def format_receipt(drink_name, quantity):
     Args:
         drink_name (str): название напитка
         quantity (int): количество
-        total (int): итоговая сумма
 
     Returns:
         str: текст чека
+
+    Raises:
+        TypeError: если название не строка или количество не int
+        ValueError: если название пустое / нет в меню или количество отрицательное
     """
+    if not isinstance(drink_name, str):
+        raise TypeError("Название напитка должно быть строкой")
     if not drink_name:
         raise ValueError("Название напитка не может быть пустым")
     if drink_name not in MENU:
-            raise ValueError("Напитка нет в меню")
+        raise ValueError("Напитка нет в меню")
+    if type(quantity) is not int:
+        raise TypeError("Количество должно быть целым числом")
     if quantity < 0:
         raise ValueError("Количество не может быть отрицательным")
-    
-    total = get_price(drink_name) * quantity
-    
+
+    total = calculate_order_total(quantity, get_price(drink_name))
+
     return (
-        f"\n---Чек Coffee---\n"
+        f"Чек CampusCoffee\n"
         f"Напиток: {drink_name}\n"
         f"Количество: {quantity}\n"
         f"Итого: {total} руб.\n"
-    ) # Подсказка: для теста подойдет регулярное выражение
+    )
 
-print(get_price('latte'))
-print(calculate_order_total('latte', 5))
-print(get_most_expensive_drink())
-print(generate_wifi_password(8))
-print(format_receipt('latte', 1))
+
+# ============================================================
+# ФУНКЦИЯ 5. Применение скидки
+# ============================================================
+
+def apply_discount(total, discount_code):
+    """
+    Применяет скидку к сумме заказа.
+
+    Args:
+        total (int | float): сумма до скидки
+        discount_code (str): код из DISCOUNTS
+
+    Returns:
+        float: сумма после скидки
+
+    Raises:
+        TypeError: если total не число или код не строка
+        ValueError: если сумма отрицательная или кода нет в справочнике
+    """
+    if type(total) not in (int, float):
+        raise TypeError("Сумма должна быть числом")
+    if not isinstance(discount_code, str):
+        raise TypeError("Код скидки должен быть строкой")
+    if total < 0:
+        raise ValueError("Сумма не может быть отрицательной")
+    if discount_code not in DISCOUNTS:
+        raise ValueError(f"Промокод '{discount_code}' не найден")
+    percent = DISCOUNTS[discount_code]
+    return total * (1 - percent / 100)
