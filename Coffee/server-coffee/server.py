@@ -53,7 +53,11 @@ def order_total():
     except (KeyError, TypeError, ValueError):
         return jsonify({"error": "quantity и price должны быть числами"}), 400
 
-    total = calculate_order_total(quantity, price)
+    try:
+        total = calculate_order_total(quantity, price)
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+
     return jsonify({"quantity": quantity, "price": price, "total": total})
 
 
@@ -109,7 +113,7 @@ def receipt():
         {"drink_name": "latte", "quantity": 2}
 
     Ответ:
-        {"receipt": "\\n---Чек Coffee---\\nНапиток: latte\\n..."}
+        {"receipt": "Чек CampusCoffee\\nНапиток: latte\\n..."}
     """
     data = request.get_json(silent=True) or {}
     drink_name = data.get("drink_name")
