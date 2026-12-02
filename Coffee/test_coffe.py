@@ -44,6 +44,10 @@ class GetPriceTestCase(unittest.TestCase):
         with self.assertRaises(ValueError):
             get_price(["latte"])
 
+    def test_none_name(self):
+        with self.assertRaises(ValueError):
+            get_price(None)
+
 
 class CalculateOrderTotalTestCase(unittest.TestCase):
     def test_three_lattes(self):
@@ -93,6 +97,15 @@ class GetMostExpensiveDrinkTestCase(unittest.TestCase):
         self.assertTrue(price > MENU["tea"])
         self.assertFalse(name == "espresso")
 
+    def test_empty_menu(self):
+        saved = MENU.copy()
+        MENU.clear()
+        try:
+            with self.assertRaises(ValueError):
+                get_most_expensive_drink()
+        finally:
+            MENU.update(saved)
+
 
 class GenerateWifiPasswordTestCase(unittest.TestCase):
     def test_default_length_is_8(self):
@@ -102,10 +115,11 @@ class GenerateWifiPasswordTestCase(unittest.TestCase):
         self.assertEqual(len(generate_wifi_password(12)), 12)
 
     def test_has_upper_lower_and_digit(self):
-        password = generate_wifi_password(10)
-        self.assertTrue(any(c in string.ascii_uppercase for c in password))
-        self.assertTrue(any(c in string.ascii_lowercase for c in password))
-        self.assertTrue(any(c in string.digits for c in password))
+        for _ in range(10):
+            password = generate_wifi_password(10)
+            self.assertTrue(any(c in string.ascii_uppercase for c in password))
+            self.assertTrue(any(c in string.ascii_lowercase for c in password))
+            self.assertTrue(any(c in string.digits for c in password))
 
     def test_only_letters_and_digits(self):
         password = generate_wifi_password(16)
