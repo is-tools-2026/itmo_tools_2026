@@ -5,10 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c2bd4b75-a183-4908-84bd-dc90b00380f3" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Coffee/coffee.py" beforeDir="false" afterPath="$PROJECT_DIR$/Coffee/coffee.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coffee/server-coffee/server.py" beforeDir="false" afterPath="$PROJECT_DIR$/Coffee/server-coffee/server.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coffee/server-coffee/test_server.py" beforeDir="false" afterPath="$PROJECT_DIR$/Coffee/server-coffee/test_server.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Coffee/test_coffe.py" beforeDir="false" afterPath="$PROJECT_DIR$/Coffee/test_coffe.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -27,23 +24,23 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "test__561138",
-    "last_opened_file_path": "/Users/rayaneen/itmo_tools_2026",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;test__561138&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/rayaneen/itmo_tools_2026&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -59,9 +56,22 @@
       <option name="presentableId" value="Default" />
       <updated>1790871264051</updated>
     </task>
+    <task id="LOCAL-00001" summary="laba 4 done">
+      <option name="closed" value="true" />
+      <created>1796133736091</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1796133736091</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="laba 4 done" />
+    <option name="LAST_COMMIT_MESSAGE" value="laba 4 done" />
   </component>
 </project>
