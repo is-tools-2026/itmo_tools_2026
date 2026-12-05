@@ -10,12 +10,11 @@
 Удачи! Она тебе понадобится. 🍀
 """
 
-# Меню кофейни: название -> цена
-# Любимый кофе лектора - Латте
 import random
 import string
 
-
+# Меню кофейни: название -> цена
+# Любимый кофе лектора - Латте
 MENU = {
     "espresso": 150,
     "capuccino": 250,
@@ -36,8 +35,16 @@ DISCOUNTS = {
 }
 
 
+def _is_valid_int(value):
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _is_valid_number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
 # ============================================================
-# ПРИМЕР. Цена напитка 
+# ПРИМЕР. Цена напитка
 # ============================================================
 
 def get_price(drink_name):
@@ -49,15 +56,19 @@ def get_price(drink_name):
 
     Returns:
         int: цена напитка
-  
+
     Raises:
+        TypeError: если название напитка не является строкой
         ValueError: если напитка нет в меню
-        
+
     Здесь всё честно: нет напитка — нет цены.
     """
+    if not isinstance(drink_name, str):
+        raise TypeError("Название напитка должно быть строкой")
     if drink_name not in MENU:
         raise ValueError(f"Напиток '{drink_name}' не найден в меню")
     return MENU[drink_name]
+
 
 # ============================================================
 # ФУНКЦИЯ 1. Вычисляет стоимость заказа
@@ -69,15 +80,26 @@ def calculate_order_total(quantity, price):
 
     Args:
         quantity (int): количество напитков
-        price (int): цена одного напитка
+        price (int | float): цена одного напитка
 
     Returns:
-        int: итоговая стоимость
+        int | float: итоговая стоимость
+
+    Raises:
+        TypeError: если аргументы имеют некорректный тип
+        ValueError: если количество отрицательное или цена меньше/равна нулю
     """
+    if not _is_valid_int(quantity) or not _is_valid_number(price):
+        raise TypeError("Количество должно быть целым числом, а цена — числом")
+    if quantity < 0:
+        raise ValueError("Количество напитков не может быть отрицательным")
+    if price <= 0:
+        raise ValueError("Цена напитка должна быть больше нуля")
     return quantity * price
 
+
 # ============================================================
-# ФУНКЦИЯ 2. Возвращает самый дорогой напиток в мен
+# ФУНКЦИЯ 2. Возвращает самый дорогой напиток в меню
 # ============================================================
 
 def get_most_expensive_drink():
@@ -86,9 +108,15 @@ def get_most_expensive_drink():
 
     Returns:
         tuple: (название, цена)
+
+    Raises:
+        ValueError: если меню пустое
     """
+    if not MENU:
+        raise ValueError("Меню кофейни пустое")
     name = max(MENU, key=MENU.get)
     return name, MENU[name]
+
 
 # ============================================================
 # ФУНКЦИЯ 3. Генерация пароля от wifi
@@ -96,19 +124,24 @@ def get_most_expensive_drink():
 
 def generate_wifi_password(length=8):
     """
-    Генерирует пароль для Wi-Fi кофейни. Условие: длина 8 символов,
-    может состоять только из латинских букв и цифр, 
-    минимум одна заглавная буква, 
-    минимум одна строчная буква, 
-    минимум одна цифра.  
-    
-    Args:
-        lenght (int): длина пароля
-    
-    Returns:
-        string: пароль от wifi
+    Генерирует пароль для Wi-Fi кофейни. Условие: длина не менее 8 символов,
+    может состоять только из латинских букв и цифр,
+    минимум одна заглавная буква,
+    минимум одна строчная буква,
+    минимум одна цифра.
 
+    Args:
+        length (int): длина пароля
+
+    Returns:
+        str: пароль от wifi
+
+    Raises:
+        TypeError: если длина не является целым числом
+        ValueError: если длина меньше 8 символов
     """
+    if not _is_valid_int(length):
+        raise TypeError("Длина пароля должна быть целым числом")
     if length < 8:
         raise ValueError("Длина пароля должна быть не меньше 8 символов")
 
@@ -117,21 +150,22 @@ def generate_wifi_password(length=8):
     digit = random.choice(string.digits)
 
     all_chars = string.ascii_letters + string.digits
-    remaining = ''.join(random.choice(all_chars) for _ in range(length - 3))
+    remaining = "".join(random.choice(all_chars) for _ in range(length - 3))
 
     password = lowercase + uppercase + digit + remaining
     password_list = list(password)
     random.shuffle(password_list)
-    return ''.join(password_list)
+    return "".join(password_list)
+
 
 # ============================================================
-# ФУНКЦИЯ 4. Вывод чека 
+# ФУНКЦИЯ 4. Вывод чека
 # ============================================================
 
 def format_receipt(drink_name, quantity):
     """
     Формирует текст чека.
-    
+
     Формат:
         Чек CampusCoffee
         Напиток: <название>
@@ -141,29 +175,36 @@ def format_receipt(drink_name, quantity):
     Args:
         drink_name (str): название напитка
         quantity (int): количество
-        total (int): итоговая сумма
 
     Returns:
         str: текст чека
+
+    Raises:
+        TypeError: если аргументы имеют некорректный тип
+        ValueError: если название пустое, напитка нет в меню или количество <= 0
     """
-    if not drink_name:
+    if not isinstance(drink_name, str) or not _is_valid_int(quantity):
+        raise TypeError("Название напитка должно быть строкой, а количество — целым числом")
+    if not drink_name.strip():
         raise ValueError("Название напитка не может быть пустым")
     if drink_name not in MENU:
-            raise ValueError("Напитка нет в меню")
-    if quantity < 0:
-        raise ValueError("Количество не может быть отрицательным")
-    
+        raise ValueError("Напитка нет в меню")
+    if quantity <= 0:
+        raise ValueError("Количество должно быть положительным числом")
+
     total = get_price(drink_name) * quantity
-    
+
     return (
-        f"\n---Чек Coffee---\n"
+        "Чек CampusCoffee\n"
         f"Напиток: {drink_name}\n"
         f"Количество: {quantity}\n"
-        f"Итого: {total} руб.\n"
-    ) # Подсказка: для теста подойдет регулярное выражение
+        f"Итого: {total} руб."
+    )
 
-print(get_price('latte'))
-print(calculate_order_total('latte', 5))
-print(get_most_expensive_drink())
-print(generate_wifi_password(8))
-print(format_receipt('latte', 1))
+
+if __name__ == "__main__":
+    print(get_price("latte"))
+    print(calculate_order_total(5, MENU["latte"]))
+    print(get_most_expensive_drink())
+    print(generate_wifi_password(8))
+    print(format_receipt("latte", 1))
