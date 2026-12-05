@@ -82,8 +82,8 @@ def calculate_order_total(quantity, price):
       or not isinstance(price, int)
     ):
       raise ValueError("Количество и цена должны быть целыми числами")
-    
-    if quantity <= 0 or price <= 0:
+
+    if quantity < 0 or price < 0:
       raise ValueError("Количество и цена должны быть больше нуля")
     return quantity * price
     ###

@@ -45,12 +45,10 @@ class CalculateOrderTotalTestCase(unittest.TestCase):
       calculate_order_total(-1, 5)
 
   def test_quantity_zero(self):
-    with self.assertRaises(ValueError):
-      calculate_order_total(0, 250)
+    self.assertEqual(calculate_order_total(0, 250), 0)
 
   def test_price_zero(self):
-    with self.assertRaises(ValueError):
-      calculate_order_total(2, 0)
+    self.assertEqual(calculate_order_total(2, 0), 0)
 
   def test_wrong_type(self):
     with self.assertRaises(ValueError):
