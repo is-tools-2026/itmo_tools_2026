@@ -37,15 +37,6 @@ app = Flask(__name__)
 
 @app.route("/api/order-total", methods=["POST"])
 def order_total():
-    """
-    Вычисляет стоимость заказа.
-
-    Тело запроса (JSON):
-        {"quantity": 3, "price": 280}
-
-    Ответ:
-        {"quantity": 3, "price": 280, "total": 840}
-    """
     data = request.get_json(silent=True) or {}
     try:
         quantity = int(data["quantity"])
@@ -53,8 +44,13 @@ def order_total():
     except (KeyError, TypeError, ValueError):
         return jsonify({"error": "quantity и price должны быть числами"}), 400
 
-    total = calculate_order_total(quantity, price)
+    try:
+        total = calculate_order_total(quantity, price)
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+
     return jsonify({"quantity": quantity, "price": price, "total": total})
+
 
 
 # ============================================================
