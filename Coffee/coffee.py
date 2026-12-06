@@ -74,6 +74,9 @@ def calculate_order_total(quantity, price):
     Returns:
         int: итоговая стоимость
     """
+    if quantity <= 0 or price < 0:
+        raise ValueError("Количество должно быть больше 0, а цена не может быть отрицательной")
+
     return quantity * price
 
 # ============================================================
@@ -150,7 +153,7 @@ def format_receipt(drink_name, quantity):
         raise ValueError("Название напитка не может быть пустым")
     if drink_name not in MENU:
             raise ValueError("Напитка нет в меню")
-    if quantity < 0:
+    if quantity <= 0:
         raise ValueError("Количество не может быть отрицательным")
     
     total = get_price(drink_name) * quantity
@@ -162,8 +165,4 @@ def format_receipt(drink_name, quantity):
         f"Итого: {total} руб.\n"
     ) # Подсказка: для теста подойдет регулярное выражение
 
-print(get_price('latte'))
-print(calculate_order_total('latte', 5))
-print(get_most_expensive_drink())
-print(generate_wifi_password(8))
-print(format_receipt('latte', 1))
+
