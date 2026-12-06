@@ -1,0 +1,33 @@
+meta {
+  name: Receipt Zero Quantity
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/receipt
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "drink_name": "latte",
+    "quantity": 0
+  }
+  
+}
+
+tests {
+  test("ошибка 400 при нулевом количестве", function() {
+    expect(res.getStatus()).to.equal(400);
+    expect(res.getBody()).to.have.property("error");
+  });
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

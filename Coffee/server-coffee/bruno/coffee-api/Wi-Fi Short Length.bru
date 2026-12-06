@@ -1,0 +1,29 @@
+meta {
+  name: Wi-Fi Short Length
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/wifi-password?length=5
+  body: none
+  auth: inherit
+}
+
+params:query {
+  length: 5
+}
+
+tests {
+  test("ошибка 400 при длине меньше 8", function() {
+    expect(res.getStatus()).to.equal(400);
+    expect(res.getBody()).to.have.property("error");
+  });
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
