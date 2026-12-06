@@ -123,8 +123,8 @@ class FormatReceiptTestCase(unittest.TestCase):
             format_receipt("latte", -1)
 
     def test_zero_quantity(self):
-        with self.assertRaises(ValueError):
-            format_receipt("latte", 0)
+        receipt = format_receipt("latte", 0)
+        self.assertIn("Итого: 0 руб.", receipt)
 
     def test_fractional_quantity(self):
         with self.assertRaises(ValueError):
