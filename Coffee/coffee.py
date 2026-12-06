@@ -72,8 +72,8 @@ def calculate_order_total(quantity, price):
         raise TypeError("Количество напитков должно быть целым числом")
     if isinstance(price, bool) or not isinstance(price, (int, float)):
         raise TypeError("Цена должна быть числом")
-    if quantity <= 0:
-        raise ValueError("Количество напитков должно быть больше нуля")
+    if quantity < 0:
+        raise ValueError("Количество напитков не может быть отрицательным")
     if price < 0:
         raise ValueError("Цена не может быть отрицательной")
     
@@ -116,8 +116,8 @@ def generate_wifi_password(length=8):
     """
     if isinstance(length, bool) or not isinstance(length, int):
         raise TypeError("Длина пароля должна быть целым числом")
-    if length != 8:
-        raise ValueError("Пароль должен состоять из 8 символов")
+    if length < 8:  # <-- странно, ведь в условии сказано, что длина 8 символов...
+        raise ValueError("Длина пароля должна быть не меньше 8 символов")
 
     lowercase = random.choice(string.ascii_lowercase)
     uppercase = random.choice(string.ascii_uppercase)

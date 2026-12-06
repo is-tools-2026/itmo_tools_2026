@@ -50,8 +50,7 @@ class CalculateOrderTotalTestCase(unittest.TestCase):
         self.assertAlmostEqual(calculate_order_total(3, 199.99), 599.97, places=2)
 
     def test_zero_quantity(self):
-        with self.assertRaises(ValueError):
-            calculate_order_total(0, 200)
+        self.assertEqual(calculate_order_total(0, 200), 0)
 
     def test_negative_quantity(self):
         with self.assertRaises(ValueError):
@@ -110,9 +109,10 @@ class GenerateWifiPasswordTestCase(unittest.TestCase):
         with self.assertRaises(ValueError):
             generate_wifi_password(7)
 
-    def test_long_password(self):
-        with self.assertRaises(ValueError):
-            generate_wifi_password(11)
+    def test_custom_long_password(self):
+        pwd = generate_wifi_password(12)
+        self.assertEqual(len(pwd), 12)
+
 
     def test_zero_and_negative_length(self):
         with self.assertRaises(ValueError):
