@@ -1,8 +1,10 @@
-"""
-Модуль вузовской кофейни.
+"""Модуль вузовской кофейни.
+Содержит функции для работы с меню, заказами, скидками и бонусами.
 ИСПРАВЛЕННАЯ ВЕРСИЯ (баги устранены, добавлена обработка ошибок).
 """
 
+# Меню кофейни: название -> цена
+# Любимый кофе лектора - Латте
 import random
 import string
 
@@ -10,7 +12,6 @@ MENU = {
     "espresso": 150,
     "capuccino": 250,
     "latte": 280,
-    "americano": 200,
     "tea": 120,
     "hot_chocolate": 220,
 }
@@ -26,6 +27,17 @@ DISCOUNTS = {
 # ФУНКЦИЯ 0. Цена напитка
 # ============================================================
 def get_price(drink_name):
+    """
+    Возвращает цену напитка по его названию.
+    Args:
+        drink_name (str): название напитка
+    Returns:
+        int: цена напитка
+    Raises:
+        ValueError: если напитка нет в меню
+    """
+    if not isinstance(drink_name, str):
+        raise ValueError("Название напитка должно быть строкой")
     if drink_name not in MENU:
         raise ValueError(f"Напиток '{drink_name}' не найден в меню")
     return MENU[drink_name]
@@ -34,42 +46,66 @@ def get_price(drink_name):
 # ФУНКЦИЯ 1. Стоимость заказа (ИСПРАВЛЕНО)
 # ============================================================
 def calculate_order_total(quantity, price):
-    """Вычисляет стоимость заказа с проверкой входных данных."""
-    if not isinstance(quantity, int) or not isinstance(price, int):
+    """
+    Вычисляет стоимость заказа с проверкой входных данных.
+    Args:
+        quantity (int): количество напитков
+        price (int): цена одного напитка
+    Returns:
+        int: итоговая стоимость
+    Raises:
+        ValueError: если входные данные некорректны
+    """
+    # Строгая проверка типа (исключаем bool, который является подклассом int)
+    if type(quantity) is not int or type(price) is not int:
         raise ValueError("Количество и цена должны быть целыми числами")
+    
     if quantity < 0:
         raise ValueError("Количество не может быть отрицательным")
     if price < 0:
         raise ValueError("Цена не может быть отрицательной")
+        
     return quantity * price
 
 # ============================================================
 # ФУНКЦИЯ 2. Самый дорогой напиток (ИСПРАВЛЕНО)
 # ============================================================
 def get_most_expensive_drink():
-    """Возвращает самый дорогой напиток в меню."""
-    name = max(MENU, key=MENU.get) # было min()
+    """
+    Возвращает самый дорогой напиток в меню.
+    Returns:
+        tuple: (название, цена)
+    """
+    name = max(MENU, key=MENU.get)  # ИСПРАВЛЕНО: было min()
     return name, MENU[name]
 
 # ============================================================
 # ФУНКЦИЯ 3. Генерация пароля (ИСПРАВЛЕНО)
 # ============================================================
 def generate_wifi_password(length=8):
-    """Генерирует пароль для Wi-Fi кофейни."""
-    if not isinstance(length, int):
+    """
+    Генерирует пароль для Wi-Fi кофейни.
+    Условие: минимум 8 символов, только латинские буквы и цифры,
+    минимум одна заглавная, одна строчная и одна цифра.
+    """
+    if type(length) is not int:
         raise ValueError("Длина пароля должна быть целым числом")
     if length < 8:
         raise ValueError("Длина пароля должна быть не меньше 8 символов")
 
-    lowercase = random.choice(string.ascii_lowercase)
-    uppercase = random.choice(string.ascii_uppercase)
-    digit = random.choice(string.digits)
-
+    # Гарантируем наличие нужных типов символов
+    password_list = [
+        random.choice(string.ascii_lowercase),
+        random.choice(string.ascii_uppercase),
+        random.choice(string.digits)
+    ]
+    
+    # Добавляем остальные случайные символы
     all_chars = string.ascii_letters + string.digits
-    remaining = ''.join(random.choice(all_chars) for _ in range(length - 3))
-
-    password = lowercase + uppercase + digit + remaining
-    password_list = list(password)
+    for _ in range(length - 3):
+        password_list.append(random.choice(all_chars))
+        
+    # Перемешиваем, чтобы обязательные символы не стояли в начале
     random.shuffle(password_list)
     return ''.join(password_list)
 
@@ -77,31 +113,42 @@ def generate_wifi_password(length=8):
 # ФУНКЦИЯ 4. Чек (ИСПРАВЛЕНО)
 # ============================================================
 def format_receipt(drink_name, quantity):
-    """Формирует текст чека с проверкой данных."""
-    if not drink_name:
-        raise ValueError("Название напитка не может быть пустым")
+    """
+    Формирует текст чека с проверкой данных.
+    Args:
+        drink_name (str): название напитка
+        quantity (int): количество
+    Returns:
+        str: текст чека
+    Raises:
+        ValueError: если данные некорректны
+    """
+    if drink_name is None or not drink_name:
+        raise ValueError("Название напитка не может быть пустым или None")
     if drink_name not in MENU:
         raise ValueError("Напитка нет в меню")
-    if not isinstance(quantity, int):
+        
+    if type(quantity) is not int:
         raise ValueError("Количество должно быть целым числом")
     if quantity < 0:
         raise ValueError("Количество не может быть отрицательным")
-    
-    total = get_price(drink_name) * quantity
-    
+
+    price = get_price(drink_name)
+    total = price * quantity
+
     return (
-        f"\n---Чек Coffee---\n"
+        f"Чек CampusCoffee\n"
         f"Напиток: {drink_name}\n"
         f"Количество: {quantity}\n"
         f"Итого: {total} руб.\n"
     )
 
 # ============================================================
-# Блок для ручного запуска (убрали print при импорте)
+# Блок для ручного запуска
 # ============================================================
 if __name__ == "__main__":
     print(get_price('latte'))
-    print(calculate_order_total(5, 280)) # ИСПРАВЛЕНО: передаем числа, а не строку
+    print(calculate_order_total(5, 280))
     print(get_most_expensive_drink())
     print(generate_wifi_password(8))
     print(format_receipt('latte', 1))
