@@ -49,12 +49,13 @@ def get_price(drink_name):
 
     Returns:
         int: цена напитка
-  
+
     Raises:
-        ValueError: если напитка нет в меню
-        
-    Здесь всё честно: нет напитка — нет цены.
+        ValueError: если название пустое, не является строкой
+            или напитка нет в меню
     """
+    if not isinstance(drink_name, str) or not drink_name.strip():
+        raise ValueError(f"Напиток '{drink_name}' не найден в меню")
     if drink_name not in MENU:
         raise ValueError(f"Напиток '{drink_name}' не найден в меню")
     return MENU[drink_name]
@@ -73,7 +74,19 @@ def calculate_order_total(quantity, price):
 
     Returns:
         int: итоговая стоимость
+
+    Raises:
+        ValueError: если количество или цена не являются
+            целым неотрицательным числом
     """
+    if isinstance(quantity, bool) or not isinstance(quantity, int):
+        raise ValueError("Поле «Количество» должно быть целым числом")
+    if quantity < 0:
+        raise ValueError("Поле «Количество» не может быть отрицательным")
+    if isinstance(price, bool) or not isinstance(price, int):
+        raise ValueError("Поле «Цена» должно быть целым числом")
+    if price < 0:
+        raise ValueError("Поле «Цена» не может быть отрицательным")
     return quantity * price
 
 # ============================================================
@@ -86,7 +99,17 @@ def get_most_expensive_drink():
 
     Returns:
         tuple: (название, цена)
+
+    Raises:
+        ValueError: если меню пустое или в нём есть некорректная цена
     """
+    if not MENU:
+        raise ValueError("Меню пустое, самый дорогой напиток определить нельзя")
+
+    for name, price in MENU.items():
+        if isinstance(price, bool) or not isinstance(price, int) or price < 0:
+            raise ValueError(f"Некорректная цена у напитка '{name}'")
+
     name = max(MENU, key=MENU.get)
     return name, MENU[name]
 
@@ -103,12 +126,17 @@ def generate_wifi_password(length=8):
     минимум одна цифра.  
     
     Args:
-        lenght (int): длина пароля
-    
-    Returns:
-        string: пароль от wifi
+        length (int): длина пароля, не меньше 8
 
+    Returns:
+        str: пароль от wifi
+
+    Raises:
+        ValueError: если длина не является целым числом
+            или меньше 8
     """
+    if isinstance(length, bool) or not isinstance(length, int):
+        raise ValueError("Длина пароля должна быть целым числом")
     if length < 8:
         raise ValueError("Длина пароля должна быть не меньше 8 символов")
 
@@ -140,30 +168,29 @@ def format_receipt(drink_name, quantity):
 
     Args:
         drink_name (str): название напитка
-        quantity (int): количество
-        total (int): итоговая сумма
+        quantity (int): количество, ноль и больше
 
     Returns:
         str: текст чека
+
+    Raises:
+        ValueError: если напиток пустой или отсутствует в меню,
+            либо количество не является целым неотрицательным числом
     """
-    if not drink_name:
+    if not isinstance(drink_name, str) or not drink_name.strip():
         raise ValueError("Название напитка не может быть пустым")
     if drink_name not in MENU:
-            raise ValueError("Напитка нет в меню")
+        raise ValueError("Напитка нет в меню")
+    if isinstance(quantity, bool) or not isinstance(quantity, int):
+        raise ValueError("Поле «Количество» должно быть целым числом")
     if quantity < 0:
-        raise ValueError("Количество не может быть отрицательным")
-    
+        raise ValueError("Поле «Количество» не может быть отрицательным")
+
     total = get_price(drink_name) * quantity
-    
+
     return (
-        f"\n---Чек Coffee---\n"
+        "Чек CampusCoffee\n"
         f"Напиток: {drink_name}\n"
         f"Количество: {quantity}\n"
         f"Итого: {total} руб.\n"
-    ) # Подсказка: для теста подойдет регулярное выражение
-
-print(get_price('latte'))
-print(calculate_order_total('latte', 5))
-print(get_most_expensive_drink())
-print(generate_wifi_password(8))
-print(format_receipt('latte', 1))
+    )
