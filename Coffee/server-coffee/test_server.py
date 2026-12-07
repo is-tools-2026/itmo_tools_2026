@@ -47,6 +47,16 @@ class OrderTotalTestCase(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.get_json()["total"], 0)
 
+    def test_order_total_negative_input(self):
+        for quantity, price in ((-1, 150), (2, -150)):
+            with self.subTest(quantity=quantity, price=price):
+                response = self.client.post(
+                    "/api/order-total",
+                    json={"quantity": quantity, "price": price},
+                )
+                self.assertEqual(response.status_code, 400)
+                self.assertIn("error", response.get_json())
+
     def test_order_total_missing_field(self):
         """Отсутствует поле price -> 400."""
         response = self.client.post(
