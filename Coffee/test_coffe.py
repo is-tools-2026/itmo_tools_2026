@@ -65,5 +65,19 @@ class CalculateOrderTotalTestCase(unittest.TestCase):
             calculate_order_total(3, True)
 
 
+class MostExpensiveDrinkTestCase(unittest.TestCase):
+    def test_most_expensive_drink_in_default_menu(self):
+        self.assertEqual(get_most_expensive_drink(), ("latte", 280))
+
+    def test_most_expensive_drink_in_alternative_menu(self):
+        with patch("coffee.MENU", {"latte": 150, "tea": 200, "espresso": 180}):
+            self.assertEqual(get_most_expensive_drink(), ("tea", 200))
+
+    def test_empty_menu(self):
+        with patch("coffee.MENU", {}):
+            with self.assertRaises(ValueError):
+                get_most_expensive_drink()
+
+
 if __name__ == "__main__":
     unittest.main()
