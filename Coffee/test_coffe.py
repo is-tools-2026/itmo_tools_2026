@@ -1,7 +1,8 @@
 """
 Unit-тесты для модуля вузовской кофейни «CampusCoffee».
 """
-
+import string
+from unittest.mock import patch
 import unittest
 
 from coffee import (
@@ -77,6 +78,37 @@ class MostExpensiveDrinkTestCase(unittest.TestCase):
         with patch("coffee.MENU", {}):
             with self.assertRaises(ValueError):
                 get_most_expensive_drink()
+
+
+class GenerateWifiPasswordTestCase(unittest.TestCase):
+    def test_default_length(self):
+        self.assertEqual(len(generate_wifi_password()), 8)
+
+    def test_custom_length(self):
+        self.assertEqual(len(generate_wifi_password(12)), 12)
+
+    def test_contains_only_latin_letters_and_digits(self):
+        allowed = set(string.ascii_letters + string.digits)
+        self.assertFalse(set(generate_wifi_password()) - allowed)
+
+    def test_contains_uppercase_lowercase_and_digit(self):
+        password = generate_wifi_password()
+        self.assertTrue(any(char in string.ascii_uppercase for char in password))
+        self.assertTrue(any(char in string.ascii_lowercase for char in password))
+        self.assertTrue(any(char in string.digits for char in password))
+
+    def test_length_below_minimum(self):
+        with self.assertRaises(ValueError):
+            generate_wifi_password(7)
+
+    def test_zero_length(self):
+        with self.assertRaises(ValueError):
+            generate_wifi_password(0)
+
+    def test_fractional_length(self):
+        with self.assertRaises(TypeError):
+            generate_wifi_password(7.5)
+
 
 
 if __name__ == "__main__":

@@ -118,6 +118,8 @@ def generate_wifi_password(length=8):
         string: пароль от wifi
 
     """
+    if not isinstance(length, int) or isinstance(length, bool):
+        raise TypeError("Длина пароля должна быть целым числом")
     if length < 8:
         raise ValueError("Длина пароля должна быть не меньше 8 символов")
 
