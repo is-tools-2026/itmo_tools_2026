@@ -121,7 +121,7 @@ class Format_receiptTestCase(unittest.TestCase):
         text = format_receipt("espresso", 3)
         lines = [line.strip() for line in text.strip().splitlines()]
 
-        self.assertEqual(lines[0], "---Чек Coffee---")
+        self.assertEqual(lines[0], "Чек CampusCoffee")
         self.assertEqual(lines[1], "Напиток: espresso")
         self.assertEqual(lines[2], "Количество: 3")
         self.assertEqual(lines[3], "Итого: 450 руб.")

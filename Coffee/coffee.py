@@ -158,7 +158,9 @@ def format_receipt(drink_name, quantity):
     Returns:
         str: текст чека
     """
-    if type(drink_name) != str or drink_name == "":
+    if type(drink_name) != str:
+        raise ValueError("Название напитка должно быть строкой")
+    if drink_name == "":
         raise ValueError("Название напитка не может быть пустым")
     if drink_name not in MENU:
         raise ValueError("Напитка нет в меню")
@@ -171,7 +173,7 @@ def format_receipt(drink_name, quantity):
     total = get_price(drink_name) * quantity
 
     return (
-        f"\n---Чек Coffee---\n"
+        f"\nЧек CampusCoffee\n"
         f"Напиток: {drink_name}\n"
         f"Количество: {quantity}\n"
         f"Итого: {total} руб.\n"
