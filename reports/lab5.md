@@ -16,7 +16,28 @@ python -m unittest -v test_server.py
 
 ## validation
 
-the module has only standard-library dependencies. flask dependencies come from the existing requirements file. local linux checks passed 54 module tests and 23 server tests. real remote run links and screenshots will be added after the first push has completed; no remote result is claimed in this initial report.
+the module has only standard-library dependencies. flask dependencies come from the existing requirements file. local linux checks passed 54 module tests and 23 server tests. the real [push run #109](https://github.com/is-tools-2026/itmo_tools_2026/actions/runs/47882807318) completed successfully for commit `4e710e547cf2ac5549f3ebcce45e3925f0f757eb` on 7 december 2026. the current actions use node 24 (`actions/checkout@v6` and `actions/setup-python@v6`).
+
+| runner | module tests | server tests | failures / errors / skips | result |
+| --- | ---: | ---: | --- | --- |
+| [ubuntu-latest](https://github.com/is-tools-2026/itmo_tools_2026/actions/runs/47882807318/job/146851775469) | 54 / 54 | 23 / 23 | 0 / 0 / 0 | success |
+| [windows-latest](https://github.com/is-tools-2026/itmo_tools_2026/actions/runs/47882807318/job/146851776238) | 54 / 54 | 23 / 23 | 0 / 0 / 0 | success |
+
+the actual job logs were retrieved and checked, including both test counts and final OK results. test-step output is saved in [ubuntu log](evidence/lab5-ubuntu-tests.txt) and [windows log](evidence/lab5-windows-tests.txt).
+
+![push run summary and both successful matrix jobs](evidence/lab5-summary.jpg)
+
+## detailed job screenshots
+
+screenshots were captured from the actual signed-in github actions job pages. log search highlights the two `Ran` summary lines; screenshots show their adjacent OK results and the successful runner status.
+
+![ubuntu module: 54 tests passed](evidence/lab5-ubuntu-module.jpg)
+
+![ubuntu server: 23 tests passed](evidence/lab5-ubuntu.jpg)
+
+![windows module: 54 tests passed](evidence/lab5-windows-module.jpg)
+
+![windows server: 23 tests passed](evidence/lab5-windows.jpg)
 
 ## preparation
 
@@ -24,4 +45,4 @@ the introductory github actions material linked in the assignment was consulted.
 
 ## review status
 
-lab 4 is submitted separately from `test_458391` to the shared main branch. the lab 5 branch includes the same tested code via a local fast-forward; no pull request was merged or closed.
+lab 4 is submitted in [pull request #210](https://github.com/is-tools-2026/itmo_tools_2026/pull/210) from `test_458391` to the shared main branch. the lab 5 branch includes the same tested code via a local fast-forward; no pull request was merged or closed.

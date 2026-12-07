@@ -1,0 +1,124 @@
+2026-12-07T17:46:53.4686772Z ##[group]Run python -m unittest -v test_coffe.py
+2026-12-07T17:46:53.4687281Z python -m unittest -v test_coffe.py
+2026-12-07T17:46:53.4761919Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-07T17:46:53.4762366Z env:
+2026-12-07T17:46:53.4762578Z   PYTHONUTF8: 1
+2026-12-07T17:46:53.4762929Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T17:46:53.4763533Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-07T17:46:53.4764127Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T17:46:53.4764659Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T17:46:53.4765188Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T17:46:53.4765609Z ##[endgroup]
+2026-12-07T17:46:54.2959711Z test_boolean_price (test_coffe.CalculateOrderTotalTestCase.test_boolean_price) ... ok
+2026-12-07T17:46:54.2961152Z test_boolean_quantity (test_coffe.CalculateOrderTotalTestCase.test_boolean_quantity) ... ok
+2026-12-07T17:46:54.2962379Z test_fractional_price (test_coffe.CalculateOrderTotalTestCase.test_fractional_price) ... ok
+2026-12-07T17:46:54.2963732Z test_fractional_quantity (test_coffe.CalculateOrderTotalTestCase.test_fractional_quantity) ... ok
+2026-12-07T17:46:54.2964954Z test_infinite_price (test_coffe.CalculateOrderTotalTestCase.test_infinite_price) ... ok
+2026-12-07T17:46:54.2966161Z test_large_integer_order (test_coffe.CalculateOrderTotalTestCase.test_large_integer_order) ... ok
+2026-12-07T17:46:54.2967395Z test_nan_price (test_coffe.CalculateOrderTotalTestCase.test_nan_price) ... ok
+2026-12-07T17:46:54.2968710Z test_negative_price (test_coffe.CalculateOrderTotalTestCase.test_negative_price) ... ok
+2026-12-07T17:46:54.2970084Z test_negative_quantity (test_coffe.CalculateOrderTotalTestCase.test_negative_quantity) ... ok
+2026-12-07T17:46:54.2971365Z test_none_price (test_coffe.CalculateOrderTotalTestCase.test_none_price) ... ok
+2026-12-07T17:46:54.2972811Z test_overflowing_integer_to_float (test_coffe.CalculateOrderTotalTestCase.test_overflowing_integer_to_float) ... ok
+2026-12-07T17:46:54.2974367Z test_overflowing_total (test_coffe.CalculateOrderTotalTestCase.test_overflowing_total) ... ok
+2026-12-07T17:46:54.2976000Z test_regular_order (test_coffe.CalculateOrderTotalTestCase.test_regular_order) ... ok
+2026-12-07T17:46:54.2977352Z test_string_price (test_coffe.CalculateOrderTotalTestCase.test_string_price) ... ok
+2026-12-07T17:46:54.2978634Z test_string_quantity (test_coffe.CalculateOrderTotalTestCase.test_string_quantity) ... ok
+2026-12-07T17:46:54.2979865Z test_zero_price (test_coffe.CalculateOrderTotalTestCase.test_zero_price) ... ok
+2026-12-07T17:46:54.2981012Z test_zero_quantity (test_coffe.CalculateOrderTotalTestCase.test_zero_quantity) ... ok
+2026-12-07T17:46:54.2982182Z test_boolean_quantity (test_coffe.FormatReceiptTestCase.test_boolean_quantity) ... ok
+2026-12-07T17:46:54.2983329Z test_empty_name (test_coffe.FormatReceiptTestCase.test_empty_name) ... ok
+2026-12-07T17:46:54.2984379Z test_exact_receipt (test_coffe.FormatReceiptTestCase.test_exact_receipt) ... ok
+2026-12-07T17:46:54.2985759Z test_fractional_quantity (test_coffe.FormatReceiptTestCase.test_fractional_quantity) ... ok
+2026-12-07T17:46:54.2986864Z test_invalid_name_type (test_coffe.FormatReceiptTestCase.test_invalid_name_type) ... ok
+2026-12-07T17:46:54.2987906Z test_negative_quantity (test_coffe.FormatReceiptTestCase.test_negative_quantity) ... ok
+2026-12-07T17:46:54.2988929Z test_receipt_fields (test_coffe.FormatReceiptTestCase.test_receipt_fields) ... ok
+2026-12-07T17:46:54.2989921Z test_string_quantity (test_coffe.FormatReceiptTestCase.test_string_quantity) ... ok
+2026-12-07T17:46:54.2990887Z test_unknown_drink (test_coffe.FormatReceiptTestCase.test_unknown_drink) ... ok
+2026-12-07T17:46:54.2991833Z test_zero_quantity (test_coffe.FormatReceiptTestCase.test_zero_quantity) ... ok
+2026-12-07T17:46:54.2994807Z test_all_menu_prices (test_coffe.GetPriceTestCase.test_all_menu_prices) ... ok
+2026-12-07T17:46:54.2996137Z test_capuccino_price (test_coffe.GetPriceTestCase.test_capuccino_price) ... ok
+2026-12-07T17:46:54.2997039Z test_empty_name (test_coffe.GetPriceTestCase.test_empty_name) ... ok
+2026-12-07T17:46:54.2997883Z test_espresso_price (test_coffe.GetPriceTestCase.test_espresso_price) ... ok
+2026-12-07T17:46:54.2998718Z test_list_name (test_coffe.GetPriceTestCase.test_list_name) ... ok
+2026-12-07T17:46:54.2999476Z test_none_name (test_coffe.GetPriceTestCase.test_none_name) ... ok
+2026-12-07T17:46:54.3000652Z test_numeric_name (test_coffe.GetPriceTestCase.test_numeric_name) ... ok
+2026-12-07T17:46:54.3001615Z test_price_return_type (test_coffe.GetPriceTestCase.test_price_return_type) ... ok
+2026-12-07T17:46:54.3002538Z test_unicode_name (test_coffe.GetPriceTestCase.test_unicode_name) ... ok
+2026-12-07T17:46:54.3003388Z test_unknown_drink (test_coffe.GetPriceTestCase.test_unknown_drink) ... ok
+2026-12-07T17:46:54.3004399Z test_import_has_no_output (test_coffe.ModuleImportTestCase.test_import_has_no_output) ... ok
+2026-12-07T17:46:54.3005425Z test_empty_menu (test_coffe.MostExpensiveDrinkTestCase.test_empty_menu) ... ok
+2026-12-07T17:46:54.3006634Z test_equal_prices_keep_first_drink (test_coffe.MostExpensiveDrinkTestCase.test_equal_prices_keep_first_drink) ... ok
+2026-12-07T17:46:54.3007964Z test_menu_is_not_changed (test_coffe.MostExpensiveDrinkTestCase.test_menu_is_not_changed) ... ok
+2026-12-07T17:46:54.3009160Z test_most_expensive_drink (test_coffe.MostExpensiveDrinkTestCase.test_most_expensive_drink) ... ok
+2026-12-07T17:46:54.3010333Z test_single_drink_menu (test_coffe.MostExpensiveDrinkTestCase.test_single_drink_menu) ... ok
+2026-12-07T17:46:54.3011375Z test_boolean_length (test_coffe.WifiPasswordTestCase.test_boolean_length) ... ok
+2026-12-07T17:46:54.3012382Z test_character_classes (test_coffe.WifiPasswordTestCase.test_character_classes) ... ok
+2026-12-07T17:46:54.3013377Z test_custom_length (test_coffe.WifiPasswordTestCase.test_custom_length) ... ok
+2026-12-07T17:46:54.3014334Z test_default_length (test_coffe.WifiPasswordTestCase.test_default_length) ... ok
+2026-12-07T17:46:54.3015588Z test_fractional_length (test_coffe.WifiPasswordTestCase.test_fractional_length) ... ok
+2026-12-07T17:46:54.3016618Z test_negative_length (test_coffe.WifiPasswordTestCase.test_negative_length) ... ok
+2026-12-07T17:46:54.3017541Z test_none_length (test_coffe.WifiPasswordTestCase.test_none_length) ... ok
+2026-12-07T17:46:54.3018648Z test_only_ascii_letters_and_digits (test_coffe.WifiPasswordTestCase.test_only_ascii_letters_and_digits) ... ok
+2026-12-07T17:46:54.3019787Z test_string_length (test_coffe.WifiPasswordTestCase.test_string_length) ... ok
+2026-12-07T17:46:54.3020787Z test_too_short_password (test_coffe.WifiPasswordTestCase.test_too_short_password) ... ok
+2026-12-07T17:46:54.3021750Z test_zero_length (test_coffe.WifiPasswordTestCase.test_zero_length) ... ok
+2026-12-07T17:46:54.3022276Z
+2026-12-07T17:46:54.3022518Z ----------------------------------------------------------------------
+2026-12-07T17:46:54.3023082Z Ran 54 tests in 0.005s
+2026-12-07T17:46:54.3024128Z
+2026-12-07T17:46:54.3024238Z OK
+2026-12-07T17:46:54.4397115Z ##[group]Run python -m unittest -v test_server.py
+2026-12-07T17:46:54.4397594Z python -m unittest -v test_server.py
+2026-12-07T17:46:54.4473321Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-07T17:46:54.4473758Z env:
+2026-12-07T17:46:54.4473975Z   PYTHONUTF8: 1
+2026-12-07T17:46:54.4474328Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T17:46:54.4474929Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-07T17:46:54.4475516Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T17:46:54.4476059Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T17:46:54.4476582Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-07T17:46:54.4476964Z ##[endgroup]
+2026-12-07T17:46:55.1685250Z test_fractional_or_boolean_values (test_server.InvalidRequestsTestCase.test_fractional_or_boolean_values) ... ok
+2026-12-07T17:46:55.1693268Z test_integer_strings (test_server.InvalidRequestsTestCase.test_integer_strings) ... ok
+2026-12-07T17:46:55.1720726Z test_invalid_receipt_values (test_server.InvalidRequestsTestCase.test_invalid_receipt_values) ... ok
+2026-12-07T17:46:55.1745807Z test_invalid_wifi_length (test_server.InvalidRequestsTestCase.test_invalid_wifi_length) ... ok
+2026-12-07T17:46:55.1755212Z test_malformed_json (test_server.InvalidRequestsTestCase.test_malformed_json) ... ok
+2026-12-07T17:46:55.1768449Z test_negative_order_values (test_server.InvalidRequestsTestCase.test_negative_order_values) ... ok
+2026-12-07T17:46:55.1825249Z test_non_object_json (test_server.InvalidRequestsTestCase.test_non_object_json) ... ok
+2026-12-07T17:46:55.1830867Z test_zero_receipt (test_server.InvalidRequestsTestCase.test_zero_receipt) ... ok
+2026-12-07T17:46:55.1831993Z test_most_expensive_success (test_server.MostExpensiveTestCase.test_most_expensive_success)
+2026-12-07T17:46:55.1838202Z Самый дорогой напиток в меню — latte за 280 руб. ... ok
+2026-12-07T17:46:55.1839093Z test_order_total_empty_body (test_server.OrderTotalTestCase.test_order_total_empty_body)
+2026-12-07T17:46:55.1845881Z Пустое тело запроса -> 400. ... ok
+2026-12-07T17:46:55.1846980Z test_order_total_invalid_type (test_server.OrderTotalTestCase.test_order_total_invalid_type)
+2026-12-07T17:46:55.1850797Z quantity не число -> 400. ... ok
+2026-12-07T17:46:55.1852714Z test_order_total_missing_field (test_server.OrderTotalTestCase.test_order_total_missing_field)
+2026-12-07T17:46:55.1857447Z Отсутствует поле price -> 400. ... ok
+2026-12-07T17:46:55.1857972Z test_order_total_success (test_server.OrderTotalTestCase.test_order_total_success)
+2026-12-07T17:46:55.1864366Z Корректный расчёт стоимости заказа. ... ok
+2026-12-07T17:46:55.1865484Z test_order_total_zero_quantity (test_server.OrderTotalTestCase.test_order_total_zero_quantity)
+2026-12-07T17:46:55.1871121Z Нулевое количество -> нулевая стоимость. ... ok
+2026-12-07T17:46:55.1872515Z test_receipt_missing_quantity (test_server.ReceiptTestCase.test_receipt_missing_quantity)
+2026-12-07T17:46:55.1877933Z Отсутствует quantity -> 400. ... ok
+2026-12-07T17:46:55.1878868Z test_receipt_negative_quantity (test_server.ReceiptTestCase.test_receipt_negative_quantity)
+2026-12-07T17:46:55.1884308Z Отрицательное количество -> 400. ... ok
+2026-12-07T17:46:55.1885570Z test_receipt_success (test_server.ReceiptTestCase.test_receipt_success)
+2026-12-07T17:46:55.1891351Z Чек содержит название, количество и итоговую сумму. ... ok
+2026-12-07T17:46:55.1892049Z test_receipt_unknown_drink (test_server.ReceiptTestCase.test_receipt_unknown_drink)
+2026-12-07T17:46:55.1896831Z Неизвестный напиток -> 400. ... ok
+2026-12-07T17:46:55.1898000Z test_wifi_password_contains_required_chars (test_server.WifiPasswordTestCase.test_wifi_password_contains_required_chars)
+2026-12-07T17:46:55.1904914Z Пароль содержит минимум одну заглавную, одну строчную и одну цифру. ... ok
+2026-12-07T17:46:55.1907929Z test_wifi_password_custom_length (test_server.WifiPasswordTestCase.test_wifi_password_custom_length)
+2026-12-07T17:46:55.1910795Z Параметр length задаёт длину пароля. ... ok
+2026-12-07T17:46:55.1911768Z test_wifi_password_default_length (test_server.WifiPasswordTestCase.test_wifi_password_default_length)
+2026-12-07T17:46:55.1916389Z По умолчанию генерируется пароль длиной 8. ... ok
+2026-12-07T17:46:55.1917334Z test_wifi_password_only_alnum (test_server.WifiPasswordTestCase.test_wifi_password_only_alnum)
+2026-12-07T17:46:55.1921874Z Пароль состоит только из латинских букв и цифр. ... ok
+2026-12-07T17:46:55.1922803Z test_wifi_password_too_short (test_server.WifiPasswordTestCase.test_wifi_password_too_short)
+2026-12-07T17:46:55.1928132Z Длина меньше 8 -> 400 с сообщением об ошибке. ... ok
+2026-12-07T17:46:55.1928846Z
+2026-12-07T17:46:55.1929461Z ----------------------------------------------------------------------
+2026-12-07T17:46:55.1929961Z Ran 23 tests in 0.088s
+2026-12-07T17:46:55.1930144Z
+2026-12-07T17:46:55.1930257Z OK
