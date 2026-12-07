@@ -1,0 +1,256 @@
+test_boolean_price (test_coffe.CalculateOrderTotalTestCase.test_boolean_price) ... FAIL
+test_boolean_quantity (test_coffe.CalculateOrderTotalTestCase.test_boolean_quantity) ... FAIL
+test_fractional_price (test_coffe.CalculateOrderTotalTestCase.test_fractional_price) ... ok
+test_fractional_quantity (test_coffe.CalculateOrderTotalTestCase.test_fractional_quantity) ... FAIL
+test_infinite_price (test_coffe.CalculateOrderTotalTestCase.test_infinite_price) ... FAIL
+test_large_integer_order (test_coffe.CalculateOrderTotalTestCase.test_large_integer_order) ... ok
+test_nan_price (test_coffe.CalculateOrderTotalTestCase.test_nan_price) ... FAIL
+test_negative_price (test_coffe.CalculateOrderTotalTestCase.test_negative_price) ... FAIL
+test_negative_quantity (test_coffe.CalculateOrderTotalTestCase.test_negative_quantity) ... FAIL
+test_none_price (test_coffe.CalculateOrderTotalTestCase.test_none_price) ... ok
+test_overflowing_integer_to_float (test_coffe.CalculateOrderTotalTestCase.test_overflowing_integer_to_float) ... ERROR
+test_overflowing_total (test_coffe.CalculateOrderTotalTestCase.test_overflowing_total) ... FAIL
+test_regular_order (test_coffe.CalculateOrderTotalTestCase.test_regular_order) ... ok
+test_string_price (test_coffe.CalculateOrderTotalTestCase.test_string_price) ... FAIL
+test_string_quantity (test_coffe.CalculateOrderTotalTestCase.test_string_quantity) ... FAIL
+test_zero_price (test_coffe.CalculateOrderTotalTestCase.test_zero_price) ... ok
+test_zero_quantity (test_coffe.CalculateOrderTotalTestCase.test_zero_quantity) ... ok
+test_boolean_quantity (test_coffe.FormatReceiptTestCase.test_boolean_quantity) ... FAIL
+test_empty_name (test_coffe.FormatReceiptTestCase.test_empty_name) ... ok
+test_exact_receipt (test_coffe.FormatReceiptTestCase.test_exact_receipt) ... ok
+test_fractional_quantity (test_coffe.FormatReceiptTestCase.test_fractional_quantity) ... FAIL
+test_invalid_name_type (test_coffe.FormatReceiptTestCase.test_invalid_name_type) ... ERROR
+test_negative_quantity (test_coffe.FormatReceiptTestCase.test_negative_quantity) ... ok
+test_receipt_fields (test_coffe.FormatReceiptTestCase.test_receipt_fields) ... ok
+test_string_quantity (test_coffe.FormatReceiptTestCase.test_string_quantity) ... ok
+test_unknown_drink (test_coffe.FormatReceiptTestCase.test_unknown_drink) ... ok
+test_zero_quantity (test_coffe.FormatReceiptTestCase.test_zero_quantity) ... ok
+test_all_menu_prices (test_coffe.GetPriceTestCase.test_all_menu_prices) ... ok
+test_capuccino_price (test_coffe.GetPriceTestCase.test_capuccino_price) ... ok
+test_empty_name (test_coffe.GetPriceTestCase.test_empty_name) ... ok
+test_espresso_price (test_coffe.GetPriceTestCase.test_espresso_price) ... ok
+test_list_name (test_coffe.GetPriceTestCase.test_list_name) ... ERROR
+test_none_name (test_coffe.GetPriceTestCase.test_none_name) ... ok
+test_numeric_name (test_coffe.GetPriceTestCase.test_numeric_name) ... ok
+test_price_return_type (test_coffe.GetPriceTestCase.test_price_return_type) ... ok
+test_unicode_name (test_coffe.GetPriceTestCase.test_unicode_name) ... ok
+test_unknown_drink (test_coffe.GetPriceTestCase.test_unknown_drink) ... ok
+test_import_has_no_output (test_coffe.ModuleImportTestCase.test_import_has_no_output) ... FAIL
+test_empty_menu (test_coffe.MostExpensiveDrinkTestCase.test_empty_menu) ... FAIL
+test_equal_prices_keep_first_drink (test_coffe.MostExpensiveDrinkTestCase.test_equal_prices_keep_first_drink) ... ok
+test_menu_is_not_changed (test_coffe.MostExpensiveDrinkTestCase.test_menu_is_not_changed) ... ok
+test_most_expensive_drink (test_coffe.MostExpensiveDrinkTestCase.test_most_expensive_drink) ... ok
+test_single_drink_menu (test_coffe.MostExpensiveDrinkTestCase.test_single_drink_menu) ... ok
+test_boolean_length (test_coffe.WifiPasswordTestCase.test_boolean_length) ... ERROR
+test_character_classes (test_coffe.WifiPasswordTestCase.test_character_classes) ... ok
+test_custom_length (test_coffe.WifiPasswordTestCase.test_custom_length) ... ok
+test_default_length (test_coffe.WifiPasswordTestCase.test_default_length) ... ok
+test_fractional_length (test_coffe.WifiPasswordTestCase.test_fractional_length) ... ok
+test_negative_length (test_coffe.WifiPasswordTestCase.test_negative_length) ... ok
+test_none_length (test_coffe.WifiPasswordTestCase.test_none_length) ... ok
+test_only_ascii_letters_and_digits (test_coffe.WifiPasswordTestCase.test_only_ascii_letters_and_digits) ... ok
+test_string_length (test_coffe.WifiPasswordTestCase.test_string_length) ... ok
+test_too_short_password (test_coffe.WifiPasswordTestCase.test_too_short_password) ... ok
+test_zero_length (test_coffe.WifiPasswordTestCase.test_zero_length) ... ok
+
+======================================================================
+ERROR: test_overflowing_integer_to_float (test_coffe.CalculateOrderTotalTestCase.test_overflowing_integer_to_float)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/test_coffe.py", line 128, in test_overflowing_integer_to_float
+    calculate_order_total(10**400, 1.5)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/coffee.py", line 77, in calculate_order_total
+    return quantity * price
+           ~~~~~~~~~^~~~~~~
+OverflowError: int too large to convert to float
+
+======================================================================
+ERROR: test_invalid_name_type (test_coffe.FormatReceiptTestCase.test_invalid_name_type)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/test_coffe.py", line 248, in test_invalid_name_type
+    format_receipt(["latte"], 1)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/coffee.py", line 151, in format_receipt
+    if drink_name not in MENU:
+       ^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot use 'list' as a dict key (unhashable type: 'list')
+
+======================================================================
+ERROR: test_list_name (test_coffe.GetPriceTestCase.test_list_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/test_coffe.py", line 59, in test_list_name
+    get_price(["latte"])
+    ~~~~~~~~~^^^^^^^^^^^
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/coffee.py", line 58, in get_price
+    if drink_name not in MENU:
+       ^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot use 'list' as a dict key (unhashable type: 'list')
+
+======================================================================
+ERROR: test_boolean_length (test_coffe.WifiPasswordTestCase.test_boolean_length)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/test_coffe.py", line 193, in test_boolean_length
+    generate_wifi_password(True)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/coffee.py", line 113, in generate_wifi_password
+    raise ValueError("Длина пароля должна быть не меньше 8 символов")
+ValueError: Длина пароля должна быть не меньше 8 символов
+
+======================================================================
+FAIL: test_boolean_price (test_coffe.CalculateOrderTotalTestCase.test_boolean_price)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/test_coffe.py", line 111, in test_boolean_price
+    with self.assertRaises(TypeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: TypeError not raised
+
+======================================================================
+FAIL: test_boolean_quantity (test_coffe.CalculateOrderTotalTestCase.test_boolean_quantity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/test_coffe.py", line 99, in test_boolean_quantity
+    with self.assertRaises(TypeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: TypeError not raised
+
+======================================================================
+FAIL: test_fractional_quantity (test_coffe.CalculateOrderTotalTestCase.test_fractional_quantity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/test_coffe.py", line 91, in test_fractional_quantity
+    with self.assertRaises(TypeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: TypeError not raised
+
+======================================================================
+FAIL: test_infinite_price (test_coffe.CalculateOrderTotalTestCase.test_infinite_price)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/test_coffe.py", line 119, in test_infinite_price
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_nan_price (test_coffe.CalculateOrderTotalTestCase.test_nan_price)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/test_coffe.py", line 115, in test_nan_price
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_negative_price (test_coffe.CalculateOrderTotalTestCase.test_negative_price)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/test_coffe.py", line 87, in test_negative_price
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_negative_quantity (test_coffe.CalculateOrderTotalTestCase.test_negative_quantity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/test_coffe.py", line 83, in test_negative_quantity
+    with self.assertRaisesRegex(ValueError, "Количество"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_overflowing_total (test_coffe.CalculateOrderTotalTestCase.test_overflowing_total)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/test_coffe.py", line 123, in test_overflowing_total
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_string_price (test_coffe.CalculateOrderTotalTestCase.test_string_price)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/test_coffe.py", line 103, in test_string_price
+    with self.assertRaises(TypeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: TypeError not raised
+
+======================================================================
+FAIL: test_string_quantity (test_coffe.CalculateOrderTotalTestCase.test_string_quantity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/test_coffe.py", line 95, in test_string_quantity
+    with self.assertRaises(TypeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: TypeError not raised
+
+======================================================================
+FAIL: test_boolean_quantity (test_coffe.FormatReceiptTestCase.test_boolean_quantity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/test_coffe.py", line 235, in test_boolean_quantity
+    with self.assertRaises(TypeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: TypeError not raised
+
+======================================================================
+FAIL: test_fractional_quantity (test_coffe.FormatReceiptTestCase.test_fractional_quantity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/test_coffe.py", line 227, in test_fractional_quantity
+    with self.assertRaises(TypeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: TypeError not raised
+
+======================================================================
+FAIL: test_import_has_no_output (test_coffe.ModuleImportTestCase.test_import_has_no_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/test_coffe.py", line 256, in test_import_has_no_output
+    self.assertEqual(output.getvalue(), "")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "280\nlattelattelattelattelatte\n('latte'[84 chars]\n\n" != ''
+- 280
+- lattelattelattelattelatte
+- ('latte', 280)
+- g9Y7fGg5
+-
+- ---Чек Coffee---
+- Напиток: latte
+- Количество: 1
+- Итого: 280 руб.
+-
+
+
+======================================================================
+FAIL: test_empty_menu (test_coffe.MostExpensiveDrinkTestCase.test_empty_menu)
+----------------------------------------------------------------------
+ValueError: max() iterable argument is empty
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/morning_mud/main/itmo_tools_2026/Coffee/test_coffe.py", line 145, in test_empty_menu
+    with self.assertRaisesRegex(ValueError, "Меню пусто"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "Меню пусто" does not match "max() iterable argument is empty"
+
+----------------------------------------------------------------------
+Ran 54 tests in 0.010s
+
+FAILED (failures=14, errors=4)
+280
+lattelattelattelattelatte
+('latte', 280)
+Uy0S8o8f
+
+---Чек Coffee---
+Напиток: latte
+Количество: 1
+Итого: 280 руб.

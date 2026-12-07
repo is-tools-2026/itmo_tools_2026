@@ -177,5 +177,62 @@ class ReceiptTestCase(unittest.TestCase):
         self.assertEqual(response.status_code, 400)
 
 
+class InvalidRequestsTestCase(unittest.TestCase):
+    def setUp(self):
+        self.client = app.test_client()
+
+    def test_negative_order_values(self):
+        for quantity, price in ((-1, 150), (2, -150)):
+            with self.subTest(quantity=quantity, price=price):
+                response = self.client.post("/api/order-total", json={"quantity": quantity, "price": price})
+                self.assertEqual(response.status_code, 400)
+                self.assertIn("error", response.get_json())
+
+    def test_fractional_or_boolean_values(self):
+        for value in (1.5, True, None, [], {}, "1.5"):
+            for field in ("quantity", "price"):
+                with self.subTest(value=value, field=field):
+                    data = {"quantity": 2, "price": 150, field: value}
+                    response = self.client.post("/api/order-total", json=data)
+                    self.assertEqual(response.status_code, 400)
+
+    def test_integer_strings(self):
+        response = self.client.post("/api/order-total", json={"quantity": "2", "price": "150"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json()["total"], 300)
+
+    def test_non_object_json(self):
+        for endpoint in ("/api/order-total", "/api/receipt"):
+            for data in ([1], "latte", 1, True, []):
+                with self.subTest(endpoint=endpoint, data=data):
+                    response = self.client.post(endpoint, json=data)
+                    self.assertEqual(response.status_code, 400)
+                    self.assertIn("error", response.get_json())
+
+    def test_malformed_json(self):
+        for endpoint in ("/api/order-total", "/api/receipt"):
+            with self.subTest(endpoint=endpoint):
+                response = self.client.post(endpoint, data="{", content_type="application/json")
+                self.assertEqual(response.status_code, 400)
+
+    def test_invalid_wifi_length(self):
+        for length in ("abc", "8.5", "", "0", "-1"):
+            with self.subTest(length=length):
+                response = self.client.get("/api/wifi-password", query_string={"length": length})
+                self.assertEqual(response.status_code, 400)
+                self.assertIn("error", response.get_json())
+
+    def test_invalid_receipt_values(self):
+        for name, quantity in ((["latte"], 1), ("latte", 1.5), ("latte", True), ("", 1), (None, 1)):
+            with self.subTest(name=name, quantity=quantity):
+                response = self.client.post("/api/receipt", json={"drink_name": name, "quantity": quantity})
+                self.assertEqual(response.status_code, 400)
+
+    def test_zero_receipt(self):
+        response = self.client.post("/api/receipt", json={"drink_name": "tea", "quantity": 0})
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Итого: 0 руб.", response.get_json()["receipt"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -31,6 +31,14 @@ from coffee import (  # noqa: E402
 app = Flask(__name__)
 
 
+def integer_argument(value):
+    if type(value) is int:
+        return value
+    if isinstance(value, str):
+        return int(value)
+    raise ValueError("значение должно быть целым числом")
+
+
 # ============================================================
 # Эндпоинт 1. Стоимость заказа -> calculate_order_total
 # ============================================================
@@ -46,14 +54,19 @@ def order_total():
     Ответ:
         {"quantity": 3, "price": 280, "total": 840}
     """
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "ожидается JSON-объект"}), 400
     try:
-        quantity = int(data["quantity"])
-        price = int(data["price"])
+        quantity = integer_argument(data["quantity"])
+        price = integer_argument(data["price"])
     except (KeyError, TypeError, ValueError):
         return jsonify({"error": "quantity и price должны быть числами"}), 400
 
-    total = calculate_order_total(quantity, price)
+    try:
+        total = calculate_order_total(quantity, price)
+    except (TypeError, ValueError) as exc:
+        return jsonify({"error": str(exc)}), 400
     return jsonify({"quantity": quantity, "price": price, "total": total})
 
 
@@ -69,7 +82,10 @@ def most_expensive():
     Ответ:
         {"drink": "latte", "price": 280}
     """
-    name, price = get_most_expensive_drink()
+    try:
+        name, price = get_most_expensive_drink()
+    except (TypeError, ValueError) as exc:
+        return jsonify({"error": str(exc)}), 400
     return jsonify({"drink": name, "price": price})
 
 
@@ -88,10 +104,10 @@ def wifi_password():
     Ответ:
         {"length": 8, "password": "aB3kLm9x"}
     """
-    length = request.args.get("length", default=8, type=int)
     try:
+        length = integer_argument(request.args.get("length", "8"))
         password = generate_wifi_password(length)
-    except ValueError as exc:
+    except (TypeError, ValueError) as exc:
         return jsonify({"error": str(exc)}), 400
     return jsonify({"length": length, "password": password})
 
@@ -111,16 +127,18 @@ def receipt():
     Ответ:
         {"receipt": "\\n---Чек Coffee---\\nНапиток: latte\\n..."}
     """
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "ожидается JSON-объект"}), 400
     drink_name = data.get("drink_name")
     try:
-        quantity = int(data["quantity"])
+        quantity = integer_argument(data["quantity"])
     except (KeyError, TypeError, ValueError):
         return jsonify({"error": "quantity должен быть числом"}), 400
 
     try:
         text = format_receipt(drink_name, quantity)
-    except ValueError as exc:
+    except (TypeError, ValueError) as exc:
         return jsonify({"error": str(exc)}), 400
 
     return jsonify({"receipt": text})
