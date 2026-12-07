@@ -1,8 +1,32 @@
 \documentclass[a4paper,12pt]{article}
 
-\usepackage[T2A]{fontenc}
-\usepackage[utf8]{inputenc}
+\usepackage{fontspec}
 \usepackage[russian]{babel}
+\setmainfont{Times New Roman}[
+  Path = /System/Library/Fonts/Supplemental/,
+  UprightFont = {Times New Roman},
+  BoldFont = {Times New Roman Bold},
+  ItalicFont = {Times New Roman Italic},
+  BoldItalicFont = {Times New Roman Bold Italic},
+  Extension = .ttf
+]
+\setmonofont{Courier New}[
+  Path = /System/Library/Fonts/Supplemental/,
+  UprightFont = {Courier New},
+  BoldFont = {Courier New Bold},
+  ItalicFont = {Courier New Italic},
+  BoldItalicFont = {Courier New Bold Italic},
+  Extension = .ttf
+]
+\DeclareRobustCommand{\texttt}[1]{%
+  \begingroup
+  \ttfamily
+  \def\_{\textunderscore\allowbreak}%
+  \def\/{/\allowbreak}%
+  #1%
+  \endgroup
+}
+\sloppy
 \usepackage[a4paper,top=2cm,bottom=2cm,left=3cm,right=2cm]{geometry}
 \usepackage{amsmath}
 \usepackage{graphicx}
