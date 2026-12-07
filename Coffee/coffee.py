@@ -74,7 +74,16 @@ def calculate_order_total(quantity, price):
     Returns:
         int: итоговая стоимость
     """
+    if not isinstance(quantity, int) or isinstance(quantity, bool):
+        raise TypeError("Количество должно быть целым числом")
+    if not isinstance(price, int) or isinstance(price, bool):
+        raise TypeError("Цена должна быть целым числом")
+    if quantity < 0:
+        raise ValueError("Количество не может быть отрицательным")
+    if price < 0:
+        raise ValueError("Цена не может быть отрицательной")
     return quantity * price
+
 
 # ============================================================
 # ФУНКЦИЯ 2. Возвращает самый дорогой напиток в мен
