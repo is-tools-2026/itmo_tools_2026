@@ -4,7 +4,6 @@ Unit-тесты для модуля вузовской кофейни «CampusCo
 import string
 from unittest.mock import patch
 import unittest
-
 from coffee import (
     get_price,
     calculate_order_total,
@@ -108,6 +107,45 @@ class GenerateWifiPasswordTestCase(unittest.TestCase):
     def test_fractional_length(self):
         with self.assertRaises(TypeError):
             generate_wifi_password(7.5)
+
+class FormatReceiptTestCase(unittest.TestCase):
+    def test_format_and_total(self):
+        self.assertRegex(
+        format_receipt("latte", 2),
+        r"\AЧек CampusCoffee\r?\n"
+        r"Напиток: latte\r?\n"
+        r"Количество: 2\r?\n"
+        r"Итого: 560 руб\.(?:\r?\n)?\Z",
+    )
+
+    def test_zero_quantity(self):
+        receipt = format_receipt("espresso", 0).splitlines()
+        self.assertIn("Количество: 0", receipt)
+        self.assertIn("Итого: 0 руб.", receipt)
+
+    def test_negative_quantity(self):
+        with self.assertRaises(ValueError):
+            format_receipt("espresso", -1)
+
+    def test_empty_drink_name(self):
+        with self.assertRaises(ValueError):
+            format_receipt("", 1)
+
+    def test_unknown_drink(self):
+        with self.assertRaises(ValueError):
+            format_receipt("unknown_drink", 1)
+
+    def test_list_as_drink_name(self):
+        with self.assertRaises(ValueError):
+            format_receipt(["espresso"], 1)
+
+    def test_quantity_as_string(self):
+        with self.assertRaises(TypeError):
+            format_receipt("espresso", "2")
+
+    def test_fractional_quantity(self):
+        with self.assertRaises(TypeError):
+            format_receipt("espresso", 1.5)
 
 
 
