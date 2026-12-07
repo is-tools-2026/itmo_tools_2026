@@ -1,31 +1,29 @@
+name: coffee tests
 
-name: Python Tests
-
-on:
-  push:
+on: [push]
 
 jobs:
   test:
+    name: unit tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-
+    env:
+      PYTHONUTF8: '1'
     steps:
-      - name: Download repository
+      - name: download repository
         uses: actions/checkout@v4
-
-      - name: Set up Python
+      - name: set up python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
-      - name: Install Flask
-        run: python -m pip install flask
-
-      - name: Run Coffee tests
-        run: python -X utf8 -m unittest discover -s Coffee -p "test*.py" -v
-
-      - name: Run server tests
-        run: python -X utf8 -m unittest discover -s Coffee/server-coffee -p "test*.py" -v
+      - name: install server dependencies
+        run: python -m pip install -r Coffee/server-coffee/requirements.txt
+      - name: run coffee unit tests
+        working-directory: Coffee
+        run: python -m unittest -v test_coffe.py
+      - name: run server unit tests
+        working-directory: Coffee/server-coffee
+        run: python -m unittest -v test_server.py
