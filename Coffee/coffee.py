@@ -74,6 +74,14 @@ def calculate_order_total(quantity, price):
     Returns:
         int: итоговая стоимость
     """
+    if type(quantity) != int:
+        raise ValueError("Количество должно быть целым числом")
+    if type(price) != int and type(price) != float:
+        raise ValueError("Цена должна быть числом")
+    if quantity < 0:
+        raise ValueError("Количество не может быть отрицательным")
+    if price < 0:
+        raise ValueError("Цена не может быть отрицательной")
     return quantity * price
 
 # ============================================================
@@ -87,6 +95,8 @@ def get_most_expensive_drink():
     Returns:
         tuple: (название, цена)
     """
+    if len(MENU) == 0:
+        raise ValueError("Меню пустое")
     name = max(MENU, key=MENU.get)
     return name, MENU[name]
 
@@ -109,6 +119,8 @@ def generate_wifi_password(length=8):
         string: пароль от wifi
 
     """
+    if type(length) != int:
+        raise ValueError("Длина пароля должна быть числом")
     if length < 8:
         raise ValueError("Длина пароля должна быть не меньше 8 символов")
 
@@ -146,24 +158,28 @@ def format_receipt(drink_name, quantity):
     Returns:
         str: текст чека
     """
-    if not drink_name:
+    if type(drink_name) != str or drink_name == "":
         raise ValueError("Название напитка не может быть пустым")
     if drink_name not in MENU:
-            raise ValueError("Напитка нет в меню")
-    if quantity < 0:
-        raise ValueError("Количество не может быть отрицательным")
-    
+        raise ValueError("Напитка нет в меню")
+
+    if type(quantity) != int:
+        raise ValueError("Количество должно быть целым числом")
+    if quantity <= 0:
+        raise ValueError("Количество должно быть больше нуля")
+
     total = get_price(drink_name) * quantity
-    
+
     return (
         f"\n---Чек Coffee---\n"
         f"Напиток: {drink_name}\n"
         f"Количество: {quantity}\n"
         f"Итого: {total} руб.\n"
-    ) # Подсказка: для теста подойдет регулярное выражение
+    )
 
-print(get_price('latte'))
-print(calculate_order_total('latte', 5))
-print(get_most_expensive_drink())
-print(generate_wifi_password(8))
-print(format_receipt('latte', 1))
+if __name__ == "__main__":
+    print(get_price('latte'))
+    print(calculate_order_total(5, 280))
+    print(get_most_expensive_drink())
+    print(generate_wifi_password(8))
+    print(format_receipt('latte', 1))

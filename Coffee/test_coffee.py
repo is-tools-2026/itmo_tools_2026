@@ -29,7 +29,7 @@ class GetPriceTestCase(unittest.TestCase):
         with self.assertRaises(ValueError):
             get_price("")
 
-    def test_empty_name(self):
+    def test_integer_name(self):
        with self.assertRaises(ValueError):
            get_price(5)
 
