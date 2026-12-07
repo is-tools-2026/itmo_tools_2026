@@ -159,15 +159,13 @@ def format_receipt(drink_name, quantity):
     """
     if not drink_name:
         raise ValueError("Название напитка не может быть пустым")
-    if drink_name not in MENU:
-            raise ValueError("Напитка нет в меню")
-    if quantity < 0:
-        raise ValueError("Количество не может быть отрицательным")
-    
-    total = get_price(drink_name) * quantity
-    
+    if not isinstance(drink_name, str) or drink_name not in MENU:
+        raise ValueError("Напитка нет в меню")
+
+    total = calculate_order_total(quantity, get_price(drink_name))
+
     return (
-        f"\n---Чек Coffee---\n"
+        "Чек CampusCoffee\n"
         f"Напиток: {drink_name}\n"
         f"Количество: {quantity}\n"
         f"Итого: {total} руб.\n"
