@@ -1,0 +1,7 @@
+{"case": "negative fractional quantity", "status": 200, "json": {"price": 150, "quantity": 0, "total": 0}}
+{"case": "negative fractional price", "status": 200, "json": {"price": 0, "quantity": 2, "total": 0}}
+{"case": "boolean quantity", "status": 200, "json": {"price": 150, "quantity": 1, "total": 150}}
+{"case": "non-object receipt json", "status": 500, "json": null}
+{"case": "invalid wifi length", "status": 200, "json": {"length": 8, "password": "6SWgpoZs"}}
+{"case": "large exponent in valid json", "status": 500, "json": null}
+{"case": "equal maximum prices", "result": ["first", 300]}
