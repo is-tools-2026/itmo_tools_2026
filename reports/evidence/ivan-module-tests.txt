@@ -1,0 +1,31 @@
+test_negative_quantity (test_coffe.FormatReceiptTestCase.test_negative_quantity) ... ok
+test_receipt_lines_and_total (test_coffe.FormatReceiptTestCase.test_receipt_lines_and_total) ... ok
+test_unknown_or_empty_drink (test_coffe.FormatReceiptTestCase.test_unknown_or_empty_drink) ... ok
+test_wrong_drink_type (test_coffe.FormatReceiptTestCase.test_wrong_drink_type) ... ok
+test_wrong_quantity_type (test_coffe.FormatReceiptTestCase.test_wrong_quantity_type) ... ok
+test_zero_quantity (test_coffe.FormatReceiptTestCase.test_zero_quantity) ... ok
+test_empty_name (test_coffe.GetPriceTestCase.test_empty_name) ... ok
+test_prices_from_menu (test_coffe.GetPriceTestCase.test_prices_from_menu) ... ok
+test_unknown_drink (test_coffe.GetPriceTestCase.test_unknown_drink) ... ok
+test_wrong_name_type (test_coffe.GetPriceTestCase.test_wrong_name_type) ... ok
+test_import_has_no_output (test_coffe.ImportTestCase.test_import_has_no_output) ... ok
+test_empty_menu (test_coffe.MostExpensiveDrinkTestCase.test_empty_menu) ... ok
+test_menu_with_one_drink (test_coffe.MostExpensiveDrinkTestCase.test_menu_with_one_drink) ... ok
+test_most_expensive_drink (test_coffe.MostExpensiveDrinkTestCase.test_most_expensive_drink) ... ok
+test_negative_price (test_coffe.OrderTotalTestCase.test_negative_price) ... ok
+test_negative_quantity (test_coffe.OrderTotalTestCase.test_negative_quantity) ... ok
+test_total_for_large_order (test_coffe.OrderTotalTestCase.test_total_for_large_order) ... ok
+test_total_for_multiple_drinks (test_coffe.OrderTotalTestCase.test_total_for_multiple_drinks) ... ok
+test_total_in_thousands_of_rubles (test_coffe.OrderTotalTestCase.test_total_in_thousands_of_rubles) ... ok
+test_wrong_price_type (test_coffe.OrderTotalTestCase.test_wrong_price_type) ... ok
+test_wrong_quantity_type (test_coffe.OrderTotalTestCase.test_wrong_quantity_type) ... ok
+test_zero_quantity_or_price (test_coffe.OrderTotalTestCase.test_zero_quantity_or_price) ... ok
+test_custom_length (test_coffe.WifiPasswordTestCase.test_custom_length) ... ok
+test_default_password (test_coffe.WifiPasswordTestCase.test_default_password) ... ok
+test_length_below_minimum (test_coffe.WifiPasswordTestCase.test_length_below_minimum) ... ok
+test_wrong_length_type (test_coffe.WifiPasswordTestCase.test_wrong_length_type) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.034s
+
+OK
