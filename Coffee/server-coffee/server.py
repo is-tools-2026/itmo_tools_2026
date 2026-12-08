@@ -50,10 +50,10 @@ def order_total():
     try:
         quantity = int(data["quantity"])
         price = int(data["price"])
+        total = calculate_order_total(quantity, price)
     except (KeyError, TypeError, ValueError):
-        return jsonify({"error": "quantity и price должны быть числами"}), 400
+        return jsonify({"error": "quantity и price должны быть неотрицательными целыми числами"}), 400
 
-    total = calculate_order_total(quantity, price)
     return jsonify({"quantity": quantity, "price": price, "total": total})
 
 
@@ -109,7 +109,7 @@ def receipt():
         {"drink_name": "latte", "quantity": 2}
 
     Ответ:
-        {"receipt": "\\n---Чек Coffee---\\nНапиток: latte\\n..."}
+        {"receipt": "\\nЧек CampusCoffee\\nНапиток: latte\\n..."}
     """
     data = request.get_json(silent=True) or {}
     drink_name = data.get("drink_name")
