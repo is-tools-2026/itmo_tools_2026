@@ -177,5 +177,75 @@ class ReceiptTestCase(unittest.TestCase):
         self.assertEqual(response.status_code, 400)
 
 
+class ApiValidationTestCase(unittest.TestCase):
+    def setUp(self):
+        self.client = app.test_client()
+
+    def test_order_total_negative_quantity(self):
+        response = self.client.post("/api/order-total", json={"quantity": -1, "price": 280})
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("error", response.get_json())
+
+    def test_order_total_negative_price(self):
+        response = self.client.post("/api/order-total", json={"quantity": 1, "price": -280})
+        self.assertEqual(response.status_code, 400)
+
+    def test_order_total_fractional_quantity(self):
+        response = self.client.post("/api/order-total", json={"quantity": 1.5, "price": 280})
+        self.assertEqual(response.status_code, 400)
+
+    def test_order_total_fractional_price(self):
+        response = self.client.post("/api/order-total", json={"quantity": 1, "price": 280.5})
+        self.assertEqual(response.status_code, 400)
+
+    def test_order_total_boolean(self):
+        response = self.client.post("/api/order-total", json={"quantity": True, "price": 280})
+        self.assertEqual(response.status_code, 400)
+
+    def test_order_total_numeric_string(self):
+        response = self.client.post("/api/order-total", json={"quantity": "2", "price": 280})
+        self.assertEqual(response.status_code, 400)
+
+    def test_order_total_non_object_json(self):
+        for body in ([1], "text", 3, None):
+            with self.subTest(body=body):
+                response = self.client.post("/api/order-total", json=body)
+                self.assertEqual(response.status_code, 400)
+
+    def test_receipt_non_object_json(self):
+        for body in ([1], "text", 3, None):
+            with self.subTest(body=body):
+                response = self.client.post("/api/receipt", json=body)
+                self.assertEqual(response.status_code, 400)
+
+    def test_receipt_fractional_quantity(self):
+        response = self.client.post("/api/receipt", json={"drink_name": "latte", "quantity": 1.5})
+        self.assertEqual(response.status_code, 400)
+
+    def test_receipt_boolean_quantity(self):
+        response = self.client.post("/api/receipt", json={"drink_name": "latte", "quantity": False})
+        self.assertEqual(response.status_code, 400)
+
+    def test_receipt_numeric_string(self):
+        response = self.client.post("/api/receipt", json={"drink_name": "latte", "quantity": "2"})
+        self.assertEqual(response.status_code, 400)
+
+    def test_wifi_invalid_length(self):
+        for length in ("abc", "", "8.5"):
+            with self.subTest(length=length):
+                response = self.client.get("/api/wifi-password", query_string={"length": length})
+                self.assertEqual(response.status_code, 400)
+
+    def test_order_total_zero_price(self):
+        response = self.client.post("/api/order-total", json={"quantity": 3, "price": 0})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json()["total"], 0)
+
+    def test_receipt_zero_quantity(self):
+        response = self.client.post("/api/receipt", json={"drink_name": "tea", "quantity": 0})
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Итого: 0 руб.", response.get_json()["receipt"])
+
+
 if __name__ == "__main__":
     unittest.main()

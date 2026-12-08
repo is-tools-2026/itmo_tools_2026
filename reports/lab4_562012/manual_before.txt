@@ -1,0 +1,49 @@
+[2026-12-08 17:43:23,043] ERROR in app: Exception on /api/order-total [POST]
+Traceback (most recent call last):
+  File "C:\Users\4TOK~1\AppData\Local\Temp\lab4_562012\dependencies\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\4TOK~1\AppData\Local\Temp\lab4_562012\dependencies\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\4TOK~1\AppData\Local\Temp\lab4_562012\dependencies\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\4TOK~1\AppData\Local\Temp\lab4_562012\dependencies\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\4 tok\AppData\Local\Temp\lab4_562012\itmo_tools_2026\Coffee\server-coffee\server.py", line 56, in order_total
+    total = calculate_order_total(quantity, price)
+  File "C:\Users\4 tok\AppData\Local\Temp\lab4_562012\itmo_tools_2026\Coffee\coffee.py", line 85, in calculate_order_total
+    raise ValueError("Количество не может быть отрицательным")
+ValueError: Количество не может быть отрицательным
+[2026-12-08 17:43:23,050] ERROR in app: Exception on /api/receipt [POST]
+Traceback (most recent call last):
+  File "C:\Users\4TOK~1\AppData\Local\Temp\lab4_562012\dependencies\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\4TOK~1\AppData\Local\Temp\lab4_562012\dependencies\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\4TOK~1\AppData\Local\Temp\lab4_562012\dependencies\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\4TOK~1\AppData\Local\Temp\lab4_562012\dependencies\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\4 tok\AppData\Local\Temp\lab4_562012\itmo_tools_2026\Coffee\server-coffee\server.py", line 115, in receipt
+    drink_name = data.get("drink_name")
+                 ^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+get_price("latte") -> 280
+get_price("") -> ValueError: Напиток '' не найден в меню
+get_price(["latte"]) -> ValueError: Напиток '['latte']' не найден в меню
+calculate_order_total(3, 280) -> 840
+calculate_order_total(0, 280) -> 0
+calculate_order_total(-1, 280) -> ValueError: Количество не может быть отрицательным
+calculate_order_total(True, 280) -> TypeError: Количество и цена должны быть целыми числами
+get_most_expensive_drink() -> ('latte', 280)
+generate_wifi_password(0) -> ValueError: Длина пароля должна быть не меньше 8 символов
+format_receipt("tea", 2) -> 'Чек CampusCoffee\nНапиток: tea\nКоличество: 2\nИтого: 240 руб.'
+POST /api/order-total {"quantity": -1, "price": 280} -> 500 null
+POST /api/order-total {"quantity": 1.5, "price": 280} -> 200 {"price": 280, "quantity": 1, "total": 280}
+POST /api/order-total {"quantity": true, "price": 280} -> 200 {"price": 280, "quantity": 1, "total": 280}
+POST /api/order-total [1, 2] -> 400 {"error": "quantity и price должны быть числами"}
+POST /api/receipt {"drink_name": "latte", "quantity": 1.5} -> 200 {"receipt": "Чек CampusCoffee\nНапиток: latte\nКоличество: 1\nИтого: 280 руб."}
+POST /api/receipt [1] -> 500 null
+GET /api/wifi-password?length=abc null -> 200 {"length": 8, "password": "<length=8>"}
+GET /api/order-total null -> 405 null

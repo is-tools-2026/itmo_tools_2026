@@ -289,5 +289,167 @@ class FormatReceiptTestCase(unittest.TestCase):
             format_receipt("latte", None)
 
 
+class AdditionalGetPriceTestCase(unittest.TestCase):
+    def test_exact_menu_prices(self):
+        expected = {"espresso": 150, "capuccino": 250, "latte": 280,
+                    "americano": 200, "tea": 120, "hot_chocolate": 220}
+        for name, price in expected.items():
+            with self.subTest(name=name):
+                self.assertEqual(get_price(name), price)
+
+    def test_whitespace_name(self):
+        with self.assertRaises(ValueError):
+            get_price("   ")
+
+    def test_numeric_names(self):
+        for name in (0, -1, 1.5, True, False):
+            with self.subTest(name=name):
+                with self.assertRaises(ValueError):
+                    get_price(name)
+
+    def test_container_names(self):
+        for name in ([], {}, {"latte"}, ("latte",)):
+            with self.subTest(name=name):
+                with self.assertRaises(ValueError):
+                    get_price(name)
+
+    def test_bytes_name(self):
+        with self.assertRaises(ValueError):
+            get_price(b"latte")
+
+
+class AdditionalCalculateOrderTotalTestCase(unittest.TestCase):
+    def test_both_zero(self):
+        self.assertEqual(calculate_order_total(0, 0), 0)
+
+    def test_both_negative(self):
+        with self.assertRaises(ValueError):
+            calculate_order_total(-2, -150)
+
+    def test_zero_quantity_negative_price(self):
+        with self.assertRaises(ValueError):
+            calculate_order_total(0, -150)
+
+    def test_negative_quantity_zero_price(self):
+        with self.assertRaises(ValueError):
+            calculate_order_total(-1, 0)
+
+    def test_float_price(self):
+        with self.assertRaises(TypeError):
+            calculate_order_total(2, 150.0)
+
+    def test_boolean_price(self):
+        for price in (True, False):
+            with self.subTest(price=price):
+                with self.assertRaises(TypeError):
+                    calculate_order_total(2, price)
+
+    def test_empty_string_values(self):
+        for args in (("", 150), (2, "")):
+            with self.subTest(args=args):
+                with self.assertRaises(TypeError):
+                    calculate_order_total(*args)
+
+    def test_container_values(self):
+        for args in (([], 150), (2, {})):
+            with self.subTest(args=args):
+                with self.assertRaises(TypeError):
+                    calculate_order_total(*args)
+
+
+class AdditionalMostExpensiveDrinkTestCase(unittest.TestCase):
+    def test_single_item(self):
+        with patch.dict(coffee.MENU, {"tea": 120}, clear=True):
+            self.assertTupleEqual(get_most_expensive_drink(), ("tea", 120))
+
+    def test_unsorted_menu(self):
+        with patch.dict(coffee.MENU, {"low": 1, "high": 999, "middle": 100}, clear=True):
+            self.assertEqual(get_most_expensive_drink(), ("high", 999))
+
+    def test_equal_maximum_prices(self):
+        with patch.dict(coffee.MENU, {"tea": 120, "espresso": 120}, clear=True):
+            name, price = get_most_expensive_drink()
+            self.assertIn(name, ("tea", "espresso"))
+            self.assertEqual(price, 120)
+
+    def test_zero_price(self):
+        with patch.dict(coffee.MENU, {"water": 0}, clear=True):
+            self.assertEqual(get_most_expensive_drink(), ("water", 0))
+
+
+class AdditionalWifiPasswordTestCase(unittest.TestCase):
+    def test_boolean_length(self):
+        for length in (True, False):
+            with self.subTest(length=length):
+                with self.assertRaises(TypeError):
+                    generate_wifi_password(length)
+
+    def test_empty_string_length(self):
+        with self.assertRaises(TypeError):
+            generate_wifi_password("")
+
+    def test_container_length(self):
+        for length in ([], {}):
+            with self.subTest(length=length):
+                with self.assertRaises(TypeError):
+                    generate_wifi_password(length)
+
+    def test_short_positive_lengths(self):
+        for length in (1, 3, 7):
+            with self.subTest(length=length):
+                with self.assertRaises(ValueError):
+                    generate_wifi_password(length)
+
+    def test_composition_for_custom_lengths(self):
+        for length in (8, 9, 32, 128):
+            with self.subTest(length=length):
+                password = generate_wifi_password(length)
+                self.assertEqual(len(password), length)
+                self.assertRegex(password, r"\A[A-Za-z0-9]+\Z")
+                self.assertTrue(any(c in string.ascii_lowercase for c in password))
+                self.assertTrue(any(c in string.ascii_uppercase for c in password))
+                self.assertTrue(any(c in string.digits for c in password))
+                self.assertFalse(any(c.isspace() for c in password))
+
+
+class AdditionalFormatReceiptTestCase(unittest.TestCase):
+    def test_exact_receipt(self):
+        self.assertEqual(format_receipt("tea", 2),
+                         "Чек CampusCoffee\nНапиток: tea\nКоличество: 2\nИтого: 240 руб.")
+
+    def test_receipt_has_four_lines(self):
+        receipt = format_receipt("latte", 1)
+        self.assertEqual(len(receipt.splitlines()), 4)
+        self.assertFalse(receipt.endswith("\n"))
+
+    def test_boolean_quantity(self):
+        for quantity in (True, False):
+            with self.subTest(quantity=quantity):
+                with self.assertRaises(TypeError):
+                    format_receipt("latte", quantity)
+
+    def test_empty_quantity(self):
+        with self.assertRaises(TypeError):
+            format_receipt("latte", "")
+
+    def test_container_quantity(self):
+        with self.assertRaises(TypeError):
+            format_receipt("latte", [])
+
+    def test_whitespace_name(self):
+        with self.assertRaises(ValueError):
+            format_receipt("   ", 1)
+
+    def test_invalid_name_types(self):
+        for name in (0, -1, True, {}, b"tea"):
+            with self.subTest(name=name):
+                with self.assertRaises(ValueError):
+                    format_receipt(name, 1)
+
+    def test_zero_quantity_exact_receipt(self):
+        self.assertEqual(format_receipt("espresso", 0),
+                         "Чек CampusCoffee\nНапиток: espresso\nКоличество: 0\nИтого: 0 руб.")
+
+
 if __name__ == "__main__":
     unittest.main()

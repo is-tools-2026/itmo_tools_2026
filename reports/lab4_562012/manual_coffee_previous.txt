@@ -1,0 +1,13 @@
+COMMAND: python -X utf8 C:\Users\4 tok\Documents\Codex\2026-12-08\new-chat\work\manual_checks.py
+EXIT CODE: 0
+
+get_price("latte") -> 280
+get_price("") -> ValueError: Напиток '' не найден в меню
+get_price(["latte"]) -> ValueError: Напиток '['latte']' не найден в меню
+calculate_order_total(3, 280) -> 840
+calculate_order_total(0, 280) -> 0
+calculate_order_total(-1, 280) -> ValueError: Количество не может быть отрицательным
+calculate_order_total(True, 280) -> TypeError: Количество и цена должны быть целыми числами
+get_most_expensive_drink() -> ('latte', 280)
+generate_wifi_password(0) -> ValueError: Длина пароля должна быть не меньше 8 символов
+format_receipt("tea", 2) -> 'Чек CampusCoffee\nНапиток: tea\nКоличество: 2\nИтого: 240 руб.'
