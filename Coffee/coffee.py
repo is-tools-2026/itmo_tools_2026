@@ -75,6 +75,10 @@ def calculate_order_total(quantity, price):
 
     Returns:
         int: итоговая стоимость
+
+    Raises:
+        TypeError: если quantity или price не целые числа
+        ValueError: если quantity или price отрицательные
     """
     if type(quantity) != int or quantity < 0:
         raise ValueError("Cantidad incorrecta")
@@ -111,11 +115,14 @@ def generate_wifi_password(length=8):
     минимум одна цифра.  
     
     Args:
-        lenght (int): длина пароля
+        length (int): длина пароля
     
     Returns:
         string: пароль от wifi
 
+    Raises:
+        TypeError: если length не целое число
+        ValueError: если length меньше 8
     """
     if type(length) != int or length < 8:
         raise ValueError("Длина пароля должна быть не меньше 8 символов")
@@ -149,10 +156,14 @@ def format_receipt(drink_name, quantity):
     Args:
         drink_name (str): название напитка
         quantity (int): количество
-        total (int): итоговая сумма
 
     Returns:
         str: текст чека
+
+    Raises:
+        ValueError: если название пустое, напитка нет в меню
+                    или количество отрицательное
+        TypeError: если quantity не целое число
     """
     if not isinstance(drink_name, str) or not drink_name:
         raise ValueError("Название напитка не может быть пустым")
@@ -164,7 +175,7 @@ def format_receipt(drink_name, quantity):
     total = get_price(drink_name) * quantity
 
     return (
-        f"\n---Чек Coffee---\n"
+        f"Чек CampusCoffee\n"
         f"Напиток: {drink_name}\n"
         f"Количество: {quantity}\n"
         f"Итого: {total} руб.\n"
