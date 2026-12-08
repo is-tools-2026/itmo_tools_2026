@@ -93,7 +93,7 @@ def get_most_expensive_drink():
     Returns:
         tuple: (название, цена)
     """
-   if not MENU:
+    if not MENU:
         raise ValueError("El menú está vacío")
     name = max(MENU, key=MENU.get)
     return name, MENU[name]
