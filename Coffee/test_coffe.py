@@ -32,5 +32,31 @@ class GetPriceTestCase(unittest.TestCase):
        with self.assertRaises(ValueError):
            get_price(5)
 
+class CalculateOrderTotalTestCase(unittest.TestCase):
+    def test_normal_order(self):
+        self.assertEqual(calculate_order_total(3, 280), 840)
+
+    def test_zero_quantity(self):
+        self.assertEqual(calculate_order_total(0, 200), 0)
+
+    def test_float_price(self):
+        self.assertAlmostEqual(calculate_order_total(3, 99.99), 299.97, places=2)
+
+    def test_negative_quantity(self):
+        with self.assertRaises(ValueError):
+            calculate_order_total(-2, 150)
+
+    def test_negative_price(self):
+        with self.assertRaises(ValueError):
+            calculate_order_total(2, -150)
+
+    def test_string_argument(self):
+        with self.assertRaises(TypeError):
+            calculate_order_total("latte", 5)
+
+    def test_bool_argument(self):
+        with self.assertRaises(TypeError):
+            calculate_order_total(True, 150)
+
 if __name__ == "__main__":
     unittest.main()
