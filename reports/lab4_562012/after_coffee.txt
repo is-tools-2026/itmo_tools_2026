@@ -89,6 +89,6 @@ test_unknown_drink (test_coffe.GetPriceTestCase.test_unknown_drink) ... ok
 test_wrong_case (test_coffe.GetPriceTestCase.test_wrong_case) ... ok
 
 ----------------------------------------------------------------------
-Ran 86 tests in 0.015s
+Ran 86 tests in 0.010s
 
 OK

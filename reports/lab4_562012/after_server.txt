@@ -47,6 +47,6 @@ test_wifi_password_too_short (test_server.WifiPasswordTestCase.test_wifi_passwor
 Длина меньше 8 -> 400 с сообщением об ошибке. ... ok
 
 ----------------------------------------------------------------------
-Ran 29 tests in 0.038s
+Ran 29 tests in 0.039s
 
 OK

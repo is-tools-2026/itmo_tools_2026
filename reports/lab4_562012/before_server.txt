@@ -94,7 +94,7 @@ AttributeError: 'int' object has no attribute 'get'
   test_receipt_non_object_json (test_server.ApiValidationTestCase.test_receipt_non_object_json) (body=3) ... FAIL
 test_receipt_numeric_string (test_server.ApiValidationTestCase.test_receipt_numeric_string) ... FAIL
 test_receipt_zero_quantity (test_server.ApiValidationTestCase.test_receipt_zero_quantity) ... ok
-test_wifi_invalid_length (test_server.ApiValidationTestCase.test_wifi_invalid_length) ... 
+test_wifi_invalid_length (test_server.ApiValidationTestCase.test_wifi_invalid_length) ...
   test_wifi_invalid_length (test_server.ApiValidationTestCase.test_wifi_invalid_length) (length='abc') ... FAIL
   test_wifi_invalid_length (test_server.ApiValidationTestCase.test_wifi_invalid_length) (length='') ... FAIL
   test_wifi_invalid_length (test_server.ApiValidationTestCase.test_wifi_invalid_length) (length='8.5') ... FAIL
