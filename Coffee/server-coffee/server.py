@@ -46,14 +46,18 @@ def order_total():
     Ответ:
         {"quantity": 3, "price": 280, "total": 840}
     """
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "Тело запроса должно быть JSON-объектом"}), 400
     try:
-        quantity = int(data["quantity"])
-        price = int(data["price"])
-    except (KeyError, TypeError, ValueError):
-        return jsonify({"error": "quantity и price должны быть числами"}), 400
+        quantity = data["quantity"]
+        price = data["price"]
+        total = calculate_order_total(quantity, price)
+    except KeyError:
+        return jsonify({"error": "quantity и price обязательны"}), 400
+    except (TypeError, ValueError) as exc:
+        return jsonify({"error": str(exc)}), 400
 
-    total = calculate_order_total(quantity, price)
     return jsonify({"quantity": quantity, "price": price, "total": total})
 
 
@@ -88,10 +92,10 @@ def wifi_password():
     Ответ:
         {"length": 8, "password": "aB3kLm9x"}
     """
-    length = request.args.get("length", default=8, type=int)
     try:
+        length = int(request.args.get("length", "8"))
         password = generate_wifi_password(length)
-    except ValueError as exc:
+    except (TypeError, ValueError) as exc:
         return jsonify({"error": str(exc)}), 400
     return jsonify({"length": length, "password": password})
 
@@ -111,16 +115,16 @@ def receipt():
     Ответ:
         {"receipt": "\\n---Чек Coffee---\\nНапиток: latte\\n..."}
     """
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "Тело запроса должно быть JSON-объектом"}), 400
     drink_name = data.get("drink_name")
     try:
-        quantity = int(data["quantity"])
-    except (KeyError, TypeError, ValueError):
-        return jsonify({"error": "quantity должен быть числом"}), 400
-
-    try:
+        quantity = data["quantity"]
         text = format_receipt(drink_name, quantity)
-    except ValueError as exc:
+    except KeyError:
+        return jsonify({"error": "quantity обязателен"}), 400
+    except (TypeError, ValueError) as exc:
         return jsonify({"error": str(exc)}), 400
 
     return jsonify({"receipt": text})
