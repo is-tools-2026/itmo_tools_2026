@@ -3,6 +3,8 @@ Unit-тесты для модуля вузовской кофейни «CampusCo
 """
 
 import unittest
+from unittest.mock import patch
+import coffee
 
 from coffee import (
     get_price,
