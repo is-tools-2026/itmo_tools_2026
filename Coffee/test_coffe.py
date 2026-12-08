@@ -73,6 +73,41 @@ class GetMostExpensiveDrinkTestCase(unittest.TestCase):
         with patch.dict(coffee.MENU, {}, clear=True):
             with self.assertRaises(ValueError):
                 get_most_expensive_drink()
-                
+
+class GenerateWifiPasswordTestCase(unittest.TestCase):
+    def test_default_length(self):
+        pwd = generate_wifi_password()
+        self.assertEqual(len(pwd), 8)
+
+    def test_custom_length(self):
+        pwd = generate_wifi_password(16)
+        self.assertEqual(len(pwd), 16)
+
+    def test_password_complexity(self):
+        pwd = generate_wifi_password(12)
+        self.assertTrue(any(c.islower() for c in pwd))
+        self.assertTrue(any(c.isupper() for c in pwd))
+        self.assertTrue(any(c.isdigit() for c in pwd))
+        self.assertTrue(pwd.isalnum())
+        self.assertFalse(any(c.isspace() for c in pwd))
+
+    def test_too_short_password(self):
+        with self.assertRaises(ValueError):
+            generate_wifi_password(7)
+
+    def test_zero_and_negative_length(self):
+        with self.assertRaises(ValueError):
+            generate_wifi_password(0)
+        with self.assertRaises(ValueError):
+            generate_wifi_password(-5)
+
+    def test_invalid_length_type(self):
+        with self.assertRaises(TypeError):
+            generate_wifi_password("8")
+        with self.assertRaises(TypeError):
+            generate_wifi_password(8.5)
+        with self.assertRaises(TypeError):
+            generate_wifi_password(True)
+     
 if __name__ == "__main__":
     unittest.main()
