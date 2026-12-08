@@ -35,7 +35,9 @@ class GetPriceTestCase(unittest.TestCase):
 
 class OrderTotalTestCase(unittest.TestCase):
     def test_calculate_order_total_regular_order(self):
-        self.assertAlmostEqual(calculate_order_total(3, 280), 840)
+        total = calculate_order_total(3, 280)
+        self.assertIsInstance(total, int)
+        self.assertAlmostEqual(total, 840)
 
     def test_calculate_order_total_zero(self):
         self.assertEqual(calculate_order_total(0, 280), 0)
