@@ -58,5 +58,21 @@ class CalculateOrderTotalTestCase(unittest.TestCase):
         with self.assertRaises(TypeError):
             calculate_order_total(True, 150)
 
+class GetMostExpensiveDrinkTestCase(unittest.TestCase):
+    def test_most_expensive_drink(self):
+        name, price = get_most_expensive_drink()
+        self.assertEqual(name, "latte")
+        self.assertEqual(price, 280)
+
+    def test_return_type(self):
+        result = get_most_expensive_drink()
+        self.assertIsInstance(result, tuple)
+        self.assertEqual(len(result), 2)
+
+    def test_empty_menu(self):
+        with patch.dict(coffee.MENU, {}, clear=True):
+            with self.assertRaises(ValueError):
+                get_most_expensive_drink()
+                
 if __name__ == "__main__":
     unittest.main()
