@@ -51,13 +51,11 @@ def get_price(drink_name):
         int: цена напитка
   
     Raises:
-        ValueError: если название не строка или напитка нет в меню
+        ValueError: если напитка нет в меню
         
     Здесь всё честно: нет напитка — нет цены.
     """
-    if not isinstance(drink_name, str):
-        raise ValueError("Название напитка должно быть строкой")
-    if drink_name not in MENU:
+    if not isinstance(drink_name, str) or drink_name not in MENU:
         raise ValueError(f"Напиток '{drink_name}' не найден в меню")
     return MENU[drink_name]
 
@@ -77,12 +75,12 @@ def calculate_order_total(quantity, price):
         int: итоговая стоимость
 
     Raises:
-        ValueError: если количество или цена не являются целыми неотрицательными числами
+        TypeError: если quantity или price не целые числа
+        ValueError: если quantity или price отрицательные
     """
-    if type(quantity) is not int:
-        raise ValueError("Количество должно быть целым числом")
-    if type(price) is not int:
-        raise ValueError("Цена должна быть целым числом")
+    for value in (quantity, price):
+        if not isinstance(value, int) or isinstance(value, bool):
+            raise TypeError("Количество и цена должны быть целыми числами")
     if quantity < 0:
         raise ValueError("Количество не может быть отрицательным")
     if price < 0:
@@ -90,7 +88,7 @@ def calculate_order_total(quantity, price):
     return quantity * price
 
 # ============================================================
-# ФУНКЦИЯ 2. Возвращает самый дорогой напиток в меню
+# ФУНКЦИЯ 2. Возвращает самый дорогой напиток в мен
 # ============================================================
 
 def get_most_expensive_drink():
@@ -99,9 +97,6 @@ def get_most_expensive_drink():
 
     Returns:
         tuple: (название, цена)
-
-    Raises:
-        ValueError: если меню пустое
     """
     if not MENU:
         raise ValueError("Меню пустое")
@@ -114,7 +109,7 @@ def get_most_expensive_drink():
 
 def generate_wifi_password(length=8):
     """
-    Генерирует пароль для Wi-Fi кофейни. Минимальная длина — 8 символов.
+    Генерирует пароль для Wi-Fi кофейни. Условие: длина 8 символов,
     может состоять только из латинских букв и цифр, 
     минимум одна заглавная буква, 
     минимум одна строчная буква, 
@@ -124,14 +119,14 @@ def generate_wifi_password(length=8):
         length (int): длина пароля
     
     Returns:
-        str: пароль от Wi-Fi
+        string: пароль от wifi
 
     Raises:
-        ValueError: если длина не целое число или меньше 8
-
+        TypeError: если length не целое число
+        ValueError: если length меньше 8
     """
-    if type(length) is not int:
-        raise ValueError("Длина пароля должна быть целым числом")
+    if not isinstance(length, int) or isinstance(length, bool):
+        raise TypeError("Длина пароля должна быть целым числом")
     if length < 8:
         raise ValueError("Длина пароля должна быть не меньше 8 символов")
 
@@ -156,7 +151,7 @@ def format_receipt(drink_name, quantity):
     Формирует текст чека.
     
     Формат:
-        ---Чек Coffee---
+        Чек CampusCoffee
         Напиток: <название>
         Количество: <число>
         Итого: <число> руб.
@@ -169,13 +164,26 @@ def format_receipt(drink_name, quantity):
         str: текст чека
 
     Raises:
-        ValueError: если название или количество некорректны
+        ValueError: если название пустое, напитка нет в меню
+                    или количество отрицательное
+        TypeError: если quantity не целое число
     """
-    total = calculate_order_total(quantity, get_price(drink_name))
-    
+    if not drink_name:
+        raise ValueError("Название напитка не может быть пустым")
+    price = get_price(drink_name)  # ValueError, если напитка нет в меню
+    total = calculate_order_total(quantity, price)  # TypeError / ValueError
+
     return (
-        f"\n---Чек Coffee---\n"
+        f"Чек CampusCoffee\n"
         f"Напиток: {drink_name}\n"
         f"Количество: {quantity}\n"
-        f"Итого: {total} руб.\n"
-    )
+        f"Итого: {total} руб."
+    )  # Подсказка: для теста подойдет регулярное выражение
+
+
+if __name__ == "__main__":
+    print(get_price("latte"))
+    print(calculate_order_total(5, get_price("latte")))
+    print(get_most_expensive_drink())
+    print(generate_wifi_password(8))
+    print(format_receipt("latte", 1))
