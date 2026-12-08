@@ -21,7 +21,7 @@ from flask import Flask, jsonify, request
 COFFEE_DIR = (Path(__file__).resolve().parent / "..").resolve()
 sys.path.append(str(COFFEE_DIR))
 
-from coffee import (  # noqa: E402
+from Coffee.coffe import (  # noqa: E402
     calculate_order_total,
     format_receipt,
     generate_wifi_password,

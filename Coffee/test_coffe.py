@@ -6,7 +6,7 @@ import string
 import unittest
 from unittest.mock import patch
 
-from coffee import (
+from Coffee.coffe import (
     MENU,
     calculate_order_total,
     format_receipt,
