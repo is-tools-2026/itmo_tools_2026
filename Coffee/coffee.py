@@ -77,8 +77,8 @@ def calculate_order_total(quantity, price):
     Raises:
         ValueError: если количество или цена некорректны
     """
-    if type(quantity) is not int or quantity <= 0:
-        raise ValueError("Количество должно быть положительным целым числом")
+    if type(quantity) is not int or quantity < 0:
+        raise ValueError("Количество должно быть неотрицательным целым числом")
     if type(price) not in (int, float) or price < 0:
         raise ValueError("Цена должна быть неотрицательным числом")
     return quantity * price

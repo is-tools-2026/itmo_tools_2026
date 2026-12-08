@@ -38,8 +38,7 @@ class OrderTotalTestCase(unittest.TestCase):
         self.assertAlmostEqual(calculate_order_total(3, 0.1), 0.3)
 
     def test_zero_quantity(self):
-        with self.assertRaises(ValueError):
-            calculate_order_total(0, 150)
+        self.assertEqual(calculate_order_total(0, 150), 0)
 
     def test_negative_price(self):
         with self.assertRaises(ValueError):
@@ -90,8 +89,7 @@ class ReceiptTestCase(unittest.TestCase):
             format_receipt("unknown_drink", 1)
 
     def test_zero_quantity(self):
-        with self.assertRaises(ValueError):
-            format_receipt("latte", 0)
+        self.assertIn("Итого: 0 руб.", format_receipt("latte", 0))
 
     def test_negative_quantity(self):
         with self.assertRaises(ValueError):
