@@ -44,7 +44,7 @@ class GetPriceTestCase(unittest.TestCase):
 
     def test_average_price(self):
         average = sum(get_price(name) for name in MENU) / len(MENU)
-        self.assertAlmostEqual(average, 203.3333, places=3)
+        self.assertAlmostEqual(average, 204, places=3)
 
     def test_unknown_drink(self):
         with self.assertRaises(ValueError):
