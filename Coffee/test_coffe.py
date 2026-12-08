@@ -109,5 +109,40 @@ class GenerateWifiPasswordTestCase(unittest.TestCase):
         with self.assertRaises(TypeError):
             generate_wifi_password(True)
      
+class FormatReceiptTestCase(unittest.TestCase):
+    def test_valid_receipt_format(self):
+        receipt = format_receipt("latte", 2)
+        pattern = (
+            r"^Чек CampusCoffee\n"
+            r"Напиток: latte\n"
+            r"Количество: 2\n"
+            r"Итого: 560 руб\.$"
+        )
+        self.assertRegex(receipt, pattern)
+
+    def test_empty_drink_name(self):
+        with self.assertRaises(ValueError):
+            format_receipt("", 1)
+
+    def test_unknown_drink(self):
+        with self.assertRaises(ValueError):
+            format_receipt("mocha", 1)
+
+    def test_zero_quantity(self):
+        with self.assertRaises(ValueError):
+            format_receipt("espresso", 0)
+
+    def test_negative_quantity(self):
+        with self.assertRaises(ValueError):
+            format_receipt("espresso", -3)
+
+    def test_invalid_types(self):
+        with self.assertRaises(ValueError):
+            format_receipt(123, 1)
+        with self.assertRaises(TypeError):
+            format_receipt("espresso", "2")
+        with self.assertRaises(TypeError):
+            format_receipt("espresso", 1.5)
+            
 if __name__ == "__main__":
     unittest.main()
