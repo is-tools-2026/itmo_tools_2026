@@ -55,6 +55,8 @@ def get_price(drink_name):
         
     Здесь всё честно: нет напитка — нет цены.
     """
+    if not isinstance(drink_name, str) or not drink_name:
+        raise ValueError("Nombre de bebida incorrecto")
     if drink_name not in MENU:
         raise ValueError(f"Напиток '{drink_name}' не найден в меню")
     return MENU[drink_name]
@@ -74,6 +76,10 @@ def calculate_order_total(quantity, price):
     Returns:
         int: итоговая стоимость
     """
+    if type(quantity) != int or quantity < 0:
+        raise ValueError("Cantidad incorrecta")
+    if isinstance(price, bool) or not isinstance(price, (int, float)) or price < 0:
+        raise ValueError("Precio incorrecto")
     return quantity * price
 
 # ============================================================
@@ -87,6 +93,8 @@ def get_most_expensive_drink():
     Returns:
         tuple: (название, цена)
     """
+   if not MENU:
+        raise ValueError("El menú está vacío")
     name = max(MENU, key=MENU.get)
     return name, MENU[name]
 
@@ -109,7 +117,7 @@ def generate_wifi_password(length=8):
         string: пароль от wifi
 
     """
-    if length < 8:
+    if type(length) != int or length < 8:
         raise ValueError("Длина пароля должна быть не меньше 8 символов")
 
     lowercase = random.choice(string.ascii_lowercase)
@@ -146,15 +154,15 @@ def format_receipt(drink_name, quantity):
     Returns:
         str: текст чека
     """
-    if not drink_name:
+    if not isinstance(drink_name, str) or not drink_name:
         raise ValueError("Название напитка не может быть пустым")
     if drink_name not in MENU:
-            raise ValueError("Напитка нет в меню")
-    if quantity < 0:
-        raise ValueError("Количество не может быть отрицательным")
-    
+        raise ValueError("Напитка нет в меню")
+    if type(quantity) != int or quantity < 0:
+        raise ValueError("Количество должно быть неотрицательным целым числом")
+
     total = get_price(drink_name) * quantity
-    
+
     return (
         f"\n---Чек Coffee---\n"
         f"Напиток: {drink_name}\n"
@@ -162,8 +170,3 @@ def format_receipt(drink_name, quantity):
         f"Итого: {total} руб.\n"
     ) # Подсказка: для теста подойдет регулярное выражение
 
-print(get_price('latte'))
-print(calculate_order_total('latte', 5))
-print(get_most_expensive_drink())
-print(generate_wifi_password(8))
-print(format_receipt('latte', 1))
