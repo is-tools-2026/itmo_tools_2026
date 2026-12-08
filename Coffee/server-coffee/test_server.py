@@ -207,16 +207,44 @@ class ApiValidationTestCase(unittest.TestCase):
         self.assertEqual(response.status_code, 400)
 
     def test_order_total_non_object_json(self):
-        for body in ([1], "text", 3, None):
+        for body in ([1], "text", 3):
             with self.subTest(body=body):
                 response = self.client.post("/api/order-total", json=body)
                 self.assertEqual(response.status_code, 400)
 
+    def test_order_total_json_null(self):
+        response = self.client.post(
+            "/api/order-total", data="null", content_type="application/json"
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("error", response.get_json())
+
+    def test_order_total_empty_request_body(self):
+        response = self.client.post(
+            "/api/order-total", data=b"", content_type="application/json"
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("error", response.get_json())
+
     def test_receipt_non_object_json(self):
-        for body in ([1], "text", 3, None):
+        for body in ([1], "text", 3):
             with self.subTest(body=body):
                 response = self.client.post("/api/receipt", json=body)
                 self.assertEqual(response.status_code, 400)
+
+    def test_receipt_json_null(self):
+        response = self.client.post(
+            "/api/receipt", data="null", content_type="application/json"
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("error", response.get_json())
+
+    def test_receipt_empty_request_body(self):
+        response = self.client.post(
+            "/api/receipt", data=b"", content_type="application/json"
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("error", response.get_json())
 
     def test_receipt_fractional_quantity(self):
         response = self.client.post("/api/receipt", json={"drink_name": "latte", "quantity": 1.5})
