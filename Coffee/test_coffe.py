@@ -2,19 +2,20 @@
 Unit-тесты для модуля вузовской кофейни «CampusCoffee».
 """
 
+import re
 import unittest
 from unittest.mock import patch
-import coffee
 
+import coffee
 from coffee import (
     get_price,
     calculate_order_total,
     get_most_expensive_drink,
     generate_wifi_password,
-    format_receipt
-)   
+    format_receipt,
+)
 
-# Пример
+
 class GetPriceTestCase(unittest.TestCase):
     def test_espresso_price(self):
         self.assertEqual(get_price("espresso"), 150)
@@ -30,9 +31,14 @@ class GetPriceTestCase(unittest.TestCase):
         with self.assertRaises(ValueError):
             get_price("")
 
-    def test_empty_name(self):
-       with self.assertRaises(ValueError):
-           get_price(5)
+    def test_non_string_name(self):
+        with self.assertRaises(ValueError):
+            get_price(5)
+
+    def test_unhashable_name(self):
+        with self.assertRaises(ValueError):
+            get_price(["latte"])
+
 
 class CalculateOrderTotalTestCase(unittest.TestCase):
     def test_normal_order(self):
@@ -60,6 +66,7 @@ class CalculateOrderTotalTestCase(unittest.TestCase):
         with self.assertRaises(TypeError):
             calculate_order_total(True, 150)
 
+
 class GetMostExpensiveDrinkTestCase(unittest.TestCase):
     def test_most_expensive_drink(self):
         name, price = get_most_expensive_drink()
@@ -75,6 +82,7 @@ class GetMostExpensiveDrinkTestCase(unittest.TestCase):
         with patch.dict(coffee.MENU, {}, clear=True):
             with self.assertRaises(ValueError):
                 get_most_expensive_drink()
+
 
 class GenerateWifiPasswordTestCase(unittest.TestCase):
     def test_default_length(self):
@@ -110,7 +118,8 @@ class GenerateWifiPasswordTestCase(unittest.TestCase):
             generate_wifi_password(8.5)
         with self.assertRaises(TypeError):
             generate_wifi_password(True)
-     
+
+
 class FormatReceiptTestCase(unittest.TestCase):
     def test_valid_receipt_format(self):
         receipt = format_receipt("latte", 2)
@@ -145,6 +154,7 @@ class FormatReceiptTestCase(unittest.TestCase):
             format_receipt("espresso", "2")
         with self.assertRaises(TypeError):
             format_receipt("espresso", 1.5)
-            
+
+
 if __name__ == "__main__":
     unittest.main()
