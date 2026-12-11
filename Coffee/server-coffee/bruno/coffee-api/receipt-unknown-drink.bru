@@ -1,0 +1,25 @@
+meta {
+  name: Receipt Unknown Drink
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/receipt
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "drink_name": "matcha",
+    "quantity": 1
+  }
+}
+
+tests {
+  test("возвращает статус 400 для неизвестного напитка", function() {
+    expect(res.getStatus()).to.equal(400);
+    expect(res.getBody()).to.have.property("error");
+  });
+}
