@@ -13,7 +13,7 @@ jobs:
         os: [ubuntu-latest, windows-latest]
 
     steps:
-      - name: Checkout repository
+      - name: Download repository
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -28,5 +28,4 @@ jobs:
         shell: bash
 
       - name: Run Coffee tests
-        # working-directory: Coffee
-        run: python -m unittest discover -v test_coffe.py
+        run: python -X utf8 -m unittest discover -s Coffee -p "test*.py" -v
