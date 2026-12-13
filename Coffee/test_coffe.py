@@ -2,7 +2,7 @@
 Unit-тесты для модуля вузовской кофейни «CampusCoffee».
 
 Запуск:
-    python -m unittest test_coffe.py -v
+    python -m unittest test_coffee.py -v
 """
 
 import string
@@ -75,6 +75,9 @@ class GetPriceTestCase(unittest.TestCase):
         with self.assertRaises(ValueError):
             get_price(" latte ")
 
+    def test_bool_name(self):
+        with self.assertRaises(ValueError):
+            get_price(True)
 
 # ============================================================
 # calculate_order_total
@@ -130,6 +133,9 @@ class CalculateOrderTotalTestCase(unittest.TestCase):
         with self.assertRaises(TypeError):
             calculate_order_total(True, 280)
 
+    def test_bool_price(self):
+        with self.assertRaises(TypeError):
+            calculate_order_total(2, True)
 
 # ============================================================
 # get_most_expensive_drink
@@ -219,6 +225,9 @@ class GenerateWifiPasswordTestCase(unittest.TestCase):
         with self.assertRaises(TypeError):
             generate_wifi_password(None)
 
+    def test_bool_length(self):
+        with self.assertRaises(TypeError):
+            generate_wifi_password(True)
 
 # ============================================================
 # format_receipt
@@ -287,6 +296,10 @@ class FormatReceiptTestCase(unittest.TestCase):
     def test_none_quantity(self):
         with self.assertRaises(TypeError):
             format_receipt("latte", None)
+
+    def test_bool_quantity(self):
+        with self.assertRaises(TypeError):
+            format_receipt("latte", True)
 
 
 if __name__ == "__main__":
