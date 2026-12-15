@@ -1,6 +1,3 @@
-"""
-Unit-тесты для модуля вузовской кофейни «CampusCoffee».
-"""
 
 import unittest
 
@@ -15,10 +12,6 @@ from coffee import (
 
 class GetPriceTestCase(unittest.TestCase):
 
-)   
-
-# Пример
-class GetPriceTestCase(unittest.TestCase):
     def test_espresso_price(self):
         self.assertEqual(get_price("espresso"), 150)
 
@@ -132,9 +125,4 @@ class FormatReceiptTestCase(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-    def test_empty_name(self):
-       with self.assertRaises(ValueError):
-           get_price(5)
 
-if __name__ == "__main__":
-    unittest.main()
