@@ -1,5 +1,5 @@
 
-name: Python Tests
+name: Lab 5 - Python CI/CD Tests
 
 on:
   push:
