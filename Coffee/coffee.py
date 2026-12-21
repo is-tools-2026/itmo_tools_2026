@@ -182,7 +182,6 @@ def format_receipt(drink_name, quantity):
         f"Итого: {total} руб."
     )  # Подсказка: для теста подойдет регулярное выражение
 
-
 if __name__ == "__main__":
     print(get_price("latte"))
     print(calculate_order_total(5, get_price("latte")))
