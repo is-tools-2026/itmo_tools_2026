@@ -1,5 +1,5 @@
 name: Python Tests
-
+  
 on:
   push:
 
@@ -21,4 +21,4 @@ jobs:
           python-version: "3.12"
 
       - name: Run Coffee tests
-        run: python -X utf8 -m unittest discover -s Coffe -p "test*.py" -v
+        run: python -X utf8 -m unittest discover -s Coffee -p "test*.py" -v
