@@ -55,6 +55,7 @@ def get_price(drink_name):
         
     Здесь всё честно: нет напитка — нет цены.
     """
+
     if not isinstance(drink_name, str) or drink_name not in MENU:
         raise ValueError(f"Напиток '{drink_name}' не найден в меню")
     return MENU[drink_name]
@@ -78,6 +79,7 @@ def calculate_order_total(quantity, price):
         TypeError: если quantity или price не целые числа
         ValueError: если quantity или price отрицательные
     """
+
     for value in (quantity, price):
         if not isinstance(value, int) or isinstance(value, bool):
             raise TypeError("Количество и цена должны быть целыми числами")
@@ -123,6 +125,7 @@ def generate_wifi_password(length=8):
         TypeError: если length не целое число
         ValueError: если length меньше 8
     """
+
     if not isinstance(length, int) or isinstance(length, bool):
         raise TypeError("Длина пароля должна быть целым числом")
     if length < 8:
@@ -166,6 +169,7 @@ def format_receipt(drink_name, quantity):
                     или количество отрицательное
         TypeError: если quantity не целое число
     """
+    
     if not drink_name:
         raise ValueError("Название напитка не может быть пустым")
     price = get_price(drink_name)  # ValueError, если напитка нет в меню

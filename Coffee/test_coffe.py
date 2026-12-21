@@ -30,6 +30,18 @@ class GetPriceTestCase(unittest.TestCase):
     def test_capuccino_price(self):
         self.assertEqual(get_price("capuccino"), 250)
 
+    def test_latte_price(self):
+        self.assertEqual(get_price("latte"), 280)
+
+    def test_americano_price(self):
+        self.assertEqual(get_price("americano"), 200)
+
+    def test_tea_price(self):
+        self.assertEqual(get_price("tea"), 120)
+
+    def test_hot_chocolate_price(self):
+        self.assertEqual(get_price("hot_chocolate"), 120)
+
     def test_all_menu_items(self):
         # каждый напиток из меню возвращает свою цену
         for name, price in MENU.items():
