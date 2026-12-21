@@ -190,7 +190,7 @@ class GenerateWifiPasswordTestCase(unittest.TestCase):
                 self.assertEqual(len(generate_wifi_password(length)), length)
 
     def test_bool_length(self):
-        with self.assertRases(TypeError):
+        with self.assertRaises(TypeError):
             generate_wifi_password(True)
         with self.assertRaises(TypeError):
             generate_wifi_password(False)
@@ -264,7 +264,7 @@ class FormatReceiptTestCase(unittest.TestCase):
         self.assertIn("Итого: 0 руб.", format_receipt("tea", 0))
 
     def test_bool(self):
-        with self.assertRases(TypeError):
+        with self.assertRaises(TypeError):
             format_receipt(True)
         with self.assertRaises(TypeError):
             format_receipt(False)
