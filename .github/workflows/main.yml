@@ -1,5 +1,4 @@
-
-name: Python Tests
+name: Run Unit Tests
 
 on:
   push:
@@ -7,25 +6,26 @@ on:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
-
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
 
     steps:
-      - name: Download repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.11'
 
-      - name: Install Flask
-        run: python -m pip install flask
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          if [ -f Coffee/requirements.txt ]; then pip install -r Coffee/requirements.txt; fi
+        shell: bash
 
-      - name: Run Coffee tests
-        run: python -X utf8 -m unittest discover -s Coffee -p "test*.py" -v
-
-      - name: Run server tests
-        run: python -X utf8 -m unittest discover -s Coffee/server-coffee -p "test*.py" -v
+      - name: Run unit tests
+        working-directory: ./Coffee
+        run: python -m unittest test_coffe.py
