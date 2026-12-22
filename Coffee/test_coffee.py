@@ -2,7 +2,7 @@
 Unit-тесты для модуля вузовской кофейни «CampusCoffee».
 
 Запуск:
-    python -m unittest test_coffe.py -v
+    python -m unittest test_coffee.py -v
 """
 
 import string
@@ -29,6 +29,18 @@ class GetPriceTestCase(unittest.TestCase):
 
     def test_capuccino_price(self):
         self.assertEqual(get_price("capuccino"), 250)
+
+    def test_latte_price(self):
+        self.assertEqual(get_price("latte"), 280)
+
+    def test_americano_price(self):
+        self.assertEqual(get_price("americano"), 200)
+
+    def test_tea_price(self):
+        self.assertEqual(get_price("tea"), 120)
+
+    def test_hot_chocolate_price(self):
+        self.assertEqual(get_price("hot_chocolate"), 220)
 
     def test_all_menu_items(self):
         # каждый напиток из меню возвращает свою цену
@@ -177,6 +189,12 @@ class GenerateWifiPasswordTestCase(unittest.TestCase):
             with self.subTest(length=length):
                 self.assertEqual(len(generate_wifi_password(length)), length)
 
+    def test_bool_length(self):
+        with self.assertRaises(TypeError):
+            generate_wifi_password(True)
+        with self.assertRaises(TypeError):
+            generate_wifi_password(False)
+
     def test_returns_string(self):
         self.assertIsInstance(generate_wifi_password(), str)
 
@@ -244,6 +262,12 @@ class FormatReceiptTestCase(unittest.TestCase):
 
     def test_zero_quantity(self):
         self.assertIn("Итого: 0 руб.", format_receipt("tea", 0))
+
+    def test_bool(self):
+        with self.assertRaises(TypeError):
+            format_receipt(True)
+        with self.assertRaises(TypeError):
+            format_receipt(False)
 
     def test_total_matches_calculation(self):
         for name in MENU:
