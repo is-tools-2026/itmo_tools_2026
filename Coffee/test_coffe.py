@@ -208,8 +208,7 @@ class GetMostExpensiveDrinkTestCase(unittest.TestCase):
 
     def test_empty_menu(self):
         with patch.dict(coffee.MENU, {}, clear=True):
- 7c34b80 (Add unit tests for coffee.py and fix input validation)
-            with self.assertRaises(ValueError):
+             with self.assertRaises(ValueError):
                 get_most_expensive_drink()
 
 
