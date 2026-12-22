@@ -24,7 +24,7 @@ from coffee import (
     MENU,
 
     get_price,
-    7c34b80 (Add unit tests for coffee.py and fix input validation)
+
     calculate_order_total,
     format_receipt,
     generate_wifi_password,
