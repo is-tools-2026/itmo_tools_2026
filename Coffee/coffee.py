@@ -47,7 +47,7 @@ def calculate_order_total(quantity, price):
         raise ValueError("Количество и цена должны быть целыми числами")
     if quantity < 0 or price < 0:
         raise ValueError("Количество и цена не могут быть отрицательными")
-=======
+
 
     Args:
         quantity (int): количество напитков
@@ -59,7 +59,7 @@ def calculate_order_total(quantity, price):
     Raises:
         TypeError: если quantity или price не целые числа
         ValueError: если quantity или price отрицательные
-    """
+
     for value in (quantity, price):
         if not isinstance(value, int) or isinstance(value, bool):
             raise TypeError("Количество и цена должны быть целыми числами")
@@ -67,14 +67,12 @@ def calculate_order_total(quantity, price):
         raise ValueError("Количество не может быть отрицательным")
     if price < 0:
         raise ValueError("Цена не может быть отрицательной")
->>>>>>> 7c34b80 (Add unit tests for coffee.py and fix input validation)
+
     return quantity * price
 
 
 def get_most_expensive_drink():
-    """
-    Возвращает самый дорогой напиток в меню.
-    """
+
     if not MENU:
         raise ValueError("Меню пусто")
     name = max(MENU, key=MENU.get)
@@ -82,18 +80,10 @@ def get_most_expensive_drink():
 
 
 def generate_wifi_password(length=8):
-    """
 
-    """
     if not _is_valid_int(length):
         raise ValueError("Длина пароля должна быть целым числом")
-=======
-    Генерирует пароль для Wi-Fi кофейни. Условие: длина 8 символов,
-    может состоять только из латинских букв и цифр, 
-    минимум одна заглавная буква, 
-    минимум одна строчная буква, 
-    минимум одна цифра.  
-    
+
     Args:
         length (int): длина пароля
     
@@ -103,10 +93,10 @@ def generate_wifi_password(length=8):
     Raises:
         TypeError: если length не целое число
         ValueError: если length меньше 8
-    """
+
     if not isinstance(length, int) or isinstance(length, bool):
         raise TypeError("Длина пароля должна быть целым числом")
->>>>>>> 7c34b80 (Add unit tests for coffee.py and fix input validation)
+
     if length < 8:
         raise ValueError("Длина пароля должна быть не меньше 8 символов")
 
