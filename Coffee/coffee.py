@@ -93,8 +93,6 @@ def generate_wifi_password(length=8):
 def format_receipt(drink_name, quantity):
     """
     Формирует текст чека.
-<<<<<<< HEAD
-=======
     
     Формат:
         Чек CampusCoffee
@@ -113,7 +111,6 @@ def format_receipt(drink_name, quantity):
         ValueError: если название пустое, напитка нет в меню
                     или количество отрицательное
         TypeError: если quantity не целое число
->>>>>>> 7c34b80 (Add unit tests for coffee.py and fix input validation)
     """
     if not isinstance(drink_name, str) or not drink_name:
         raise ValueError("Название напитка не может быть пустым")
