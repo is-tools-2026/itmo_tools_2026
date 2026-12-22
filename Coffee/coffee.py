@@ -48,18 +48,6 @@ def calculate_order_total(quantity, price):
     if quantity < 0 or price < 0:
         raise ValueError("Количество и цена не могут быть отрицательными")
 
-
-    Args:
-        quantity (int): количество напитков
-        price (int): цена одного напитка
-
-    Returns:
-        int: итоговая стоимость
-
-    Raises:
-        TypeError: если quantity или price не целые числа
-        ValueError: если quantity или price отрицательные
-
     for value in (quantity, price):
         if not isinstance(value, int) or isinstance(value, bool):
             raise TypeError("Количество и цена должны быть целыми числами")
@@ -83,16 +71,6 @@ def generate_wifi_password(length=8):
 
     if not _is_valid_int(length):
         raise ValueError("Длина пароля должна быть целым числом")
-
-    Args:
-        length (int): длина пароля
-    
-    Returns:
-        string: пароль от wifi
-
-    Raises:
-        TypeError: если length не целое число
-        ValueError: если length меньше 8
 
     if not isinstance(length, int) or isinstance(length, bool):
         raise TypeError("Длина пароля должна быть целым числом")
