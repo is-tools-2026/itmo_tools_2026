@@ -119,6 +119,10 @@ class CalculateOrderTotalTestCase(unittest.TestCase):
         with self.assertRaises(TypeError):
             calculate_order_total(1.5, 280)
 
+    def test_float_price(self):
+        with self.assertRaises(TypeError):
+            calculate_order_total(2, 100.5)
+
     def test_none_values(self):
         with self.assertRaises(TypeError):
             calculate_order_total(None, 280)
