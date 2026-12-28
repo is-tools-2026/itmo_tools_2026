@@ -1,0 +1,36 @@
+meta {
+  name: Format Receipt
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/receipt
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "drink_name": "latte",
+    "quantity": 2
+  }
+}
+
+assert {
+  res.status: 200
+}
+
+tests {
+  test("статус 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("чек содержит название, количество и итоговую сумму 560", function() {
+    const receipt = res.getBody().receipt;
+    expect(receipt).to.be.a("string");
+    expect(receipt).to.include("Напиток: latte");
+    expect(receipt).to.include("Количество: 2");
+    expect(receipt).to.include("Итого: 560 руб.");
+  });
+}

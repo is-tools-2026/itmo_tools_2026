@@ -1,18 +1,3 @@
-"""
-Сервер вузовской кофейни «CampusCoffee».
-
-Оборачивает 4 функции из Coffee/coffee.py в REST API:
-
-    1. POST /api/order-total     -> calculate_order_total(quantity, price)
-    2. GET  /api/most-expensive  -> get_most_expensive_drink()
-    3. GET  /api/wifi-password   -> generate_wifi_password(length=8)
-    4. POST /api/receipt         -> format_receipt(drink_name, quantity)
-
-Запуск:
-    pip install -r requirements.txt
-    python server.py
-"""
-
 import sys
 from pathlib import Path
 
@@ -31,94 +16,57 @@ from coffee import (  # noqa: E402
 app = Flask(__name__)
 
 
-# ============================================================
-# Эндпоинт 1. Стоимость заказа -> calculate_order_total
-# ============================================================
+def _parse_strict_int(value, field_name):
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ValueError(f"{field_name} должно быть целым числом")
+    return value
+
 
 @app.route("/api/order-total", methods=["POST"])
 def order_total():
-    """
-    Вычисляет стоимость заказа.
-
-    Тело запроса (JSON):
-        {"quantity": 3, "price": 280}
-
-    Ответ:
-        {"quantity": 3, "price": 280, "total": 840}
-    """
     data = request.get_json(silent=True) or {}
-    try:
-        quantity = int(data["quantity"])
-        price = int(data["price"])
-    except (KeyError, TypeError, ValueError):
-        return jsonify({"error": "quantity и price должны быть числами"}), 400
+    if "quantity" not in data or "price" not in data:
+        return jsonify({"error": "Необходимо передать quantity и price"}), 400
 
-    total = calculate_order_total(quantity, price)
+    try:
+        quantity = _parse_strict_int(data["quantity"], "quantity")
+        price = _parse_strict_int(data["price"], "price")
+        total = calculate_order_total(quantity, price)
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+
     return jsonify({"quantity": quantity, "price": price, "total": total})
 
 
-# ============================================================
-# Эндпоинт 2. Самый дорогой напиток -> get_most_expensive_drink
-# ============================================================
-
 @app.route("/api/most-expensive", methods=["GET"])
 def most_expensive():
-    """
-    Возвращает самый дорогой напиток в меню.
-
-    Ответ:
-        {"drink": "latte", "price": 280}
-    """
-    name, price = get_most_expensive_drink()
+    try:
+        name, price = get_most_expensive_drink()
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
     return jsonify({"drink": name, "price": price})
 
 
-# ============================================================
-# Эндпоинт 3. Пароль от Wi-Fi -> generate_wifi_password
-# ============================================================
-
 @app.route("/api/wifi-password", methods=["GET"])
 def wifi_password():
-    """
-    Генерирует пароль от Wi-Fi кофейни.
-
-    Query-параметр:
-        length (int, необязательный, по умолчанию 8)
-
-    Ответ:
-        {"length": 8, "password": "aB3kLm9x"}
-    """
-    length = request.args.get("length", default=8, type=int)
+    raw_length = request.args.get("length", default="8")
     try:
+        length = int(raw_length)
         password = generate_wifi_password(length)
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
     return jsonify({"length": length, "password": password})
 
 
-# ============================================================
-# Эндпоинт 4. Чек -> format_receipt
-# ============================================================
-
 @app.route("/api/receipt", methods=["POST"])
 def receipt():
-    """
-    Формирует текст чека.
-
-    Тело запроса (JSON):
-        {"drink_name": "latte", "quantity": 2}
-
-    Ответ:
-        {"receipt": "\\n---Чек Coffee---\\nНапиток: latte\\n..."}
-    """
     data = request.get_json(silent=True) or {}
     drink_name = data.get("drink_name")
-    try:
-        quantity = int(data["quantity"])
-    except (KeyError, TypeError, ValueError):
-        return jsonify({"error": "quantity должен быть числом"}), 400
+    if "quantity" not in data:
+        return jsonify({"error": "Необходимо передать quantity"}), 400
 
     try:
+        quantity = _parse_strict_int(data["quantity"], "quantity")
         text = format_receipt(drink_name, quantity)
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
@@ -128,6 +76,3 @@ def receipt():
 
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0", port=5000)
-
-# pip install -r requirements.txt
-# python server.py
