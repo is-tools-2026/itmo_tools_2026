@@ -2,7 +2,7 @@
 Unit-тесты для модуля вузовской кофейни «CampusCoffee».
 
 Запуск:
-    python -m unittest test_coffee.py -v
+    python -m unittest test_coffe.py -v
 """
 
 import string
